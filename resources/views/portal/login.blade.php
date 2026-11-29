@@ -6,6 +6,7 @@
     <title>{{ __('account.login_title') }} · Venatomar Banking</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.meta-pixel')
 </head>
 <body class="h-full font-sans antialiased bg-[#F5F7FA] text-[#24324A] flex items-center justify-center p-4">
 

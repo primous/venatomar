@@ -52,6 +52,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
     <script type="application/json" id="pf-config">@json($clientConfig)</script>
+    @include('partials.meta-pixel')
     @stack('head')
 </head>
 <body class="flex min-h-screen flex-col overflow-x-clip">

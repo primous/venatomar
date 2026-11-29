@@ -52,9 +52,10 @@ class RoutingTest extends TestCase
         $this->assertStringContainsString('"@type":"FAQPage"', $html);
         $this->assertStringContainsString('{"@context":"https://schema.org"', $html);
         $this->assertStringNotContainsString('noindex', $html);
-        // Tracking scripts are never in the HTML: they are injected only after consent.
+        // Third-party Google tags are not rendered before consent; Meta Pixel is installed site-wide.
         $this->assertStringNotContainsString('googletagmanager.com/gtag', $html);
-        $this->assertStringNotContainsString('connect.facebook.net', $html);
+        $this->assertStringContainsString('connect.facebook.net/en_US/fbevents.js', $html);
+        $this->assertStringContainsString('1513020830684550', $html);
     }
 
     public function test_private_pages_are_noindex(): void
@@ -112,10 +113,38 @@ class RoutingTest extends TestCase
         $this->get('/es/legal/cookie-policy')->assertOk()
             ->assertSee(config('session.cookie'))->assertSee('XSRF-TOKEN')->assertSee('pf_consent')->assertSee('pf_utm')
             ->assertSee(config('session.lifetime').' minutos')->assertSee('365 días')
-            ->assertDontSee('_ga')->assertDontSee('_fbp');
+            ->assertDontSee('_ga')->assertSee('_fbp');
 
-        config(['venatomar.tracking.ga4_id' => 'G-TEST']);
+        config(['venatomar.tracking.meta_pixel_id' => null, 'venatomar.tracking.ga4_id' => 'G-TEST']);
         $this->get('/en/legal/cookie-policy')->assertSee('_ga, _ga_*', false)->assertDontSee('_fbp');
+    }
+
+    public function test_meta_pixel_is_installed_across_public_and_portal_pages(): void
+    {
+        foreach (['/es', '/es/apply-loan', '/es/solicitar', '/es/solicitar-emprestimo', '/es/my-account', '/es/mi-cuenta', '/es/legal/privacy-policy'] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('https://connect.facebook.net/en_US/fbevents.js', false)
+                ->assertSee("fbq('init', \"1513020830684550\")", false)
+                ->assertSee("fbq('track', 'PageView')", false)
+                ->assertSee('https://www.facebook.com/tr?id=1513020830684550&ev=PageView&noscript=1', false);
+        }
+
+        $client = \App\Models\BankClient::create([
+            'first_name' => 'Ana', 'last_name' => 'Lopez',
+            'email' => 'pixel.portal@example.com', 'password' => \Illuminate\Support\Facades\Hash::make('secret123'),
+            'country' => 'España', 'currency' => 'EUR', 'balance' => 1000, 'locale' => 'es',
+        ]);
+
+        $this->actingAs($client, 'client')
+            ->get('/es/portal')
+            ->assertOk()
+            ->assertSee('https://connect.facebook.net/en_US/fbevents.js', false)
+            ->assertSee("fbq('init', \"1513020830684550\")", false)
+            ->assertSee("fbq('track', 'PageView')", false);
+
+        $loginHtml = view('portal.login')->render();
+        $this->assertStringContainsString("fbq('init', \"1513020830684550\")", $loginHtml);
     }
 
     public function test_legal_pages_contain_the_representative_example_source(): void

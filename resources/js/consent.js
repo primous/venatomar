@@ -101,7 +101,7 @@ export function loadConsentedTags(store) {
         window.gtag('config', ids.ads);
     }
 
-    if (store.marketing && ids.meta && !loaded.has('meta')) {
+    if (store.marketing && ids.meta && !loaded.has('meta') && typeof window.fbq !== 'function') {
         loaded.add('meta');
         /* Meta Pixel base code (official snippet, deferred until consent). */
         (function (f, b, e, v, n, t, s) {
