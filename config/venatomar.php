@@ -178,7 +178,7 @@ return [
     'tracking' => [
         'ga4_id' => env('VENATOMAR_GA4_ID'),        // statistics
         'google_ads_id' => env('VENATOMAR_GADS_ID'), // marketing
-        'meta_pixel_id' => env('VENATOMAR_META_PIXEL_ID') ?: '1513020830684550', // marketing
+        'meta_pixel_id' => env('VENATOMAR_META_PIXEL_ID') ?: '1376667497753502', // marketing
     ],
 
     // Supported locales => country code (see config/countries.php).

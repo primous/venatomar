@@ -55,7 +55,7 @@ class RoutingTest extends TestCase
         // Third-party Google tags are not rendered before consent; Meta Pixel is installed site-wide.
         $this->assertStringNotContainsString('googletagmanager.com/gtag', $html);
         $this->assertStringContainsString('connect.facebook.net/en_US/fbevents.js', $html);
-        $this->assertStringContainsString('1513020830684550', $html);
+        $this->assertStringContainsString('1376667497753502', $html);
     }
 
     public function test_private_pages_are_noindex(): void
@@ -125,9 +125,9 @@ class RoutingTest extends TestCase
             $this->get($url)
                 ->assertOk()
                 ->assertSee('https://connect.facebook.net/en_US/fbevents.js', false)
-                ->assertSee("fbq('init', \"1513020830684550\")", false)
+                ->assertSee("fbq('init', \"1376667497753502\")", false)
                 ->assertSee("fbq('track', 'PageView')", false)
-                ->assertSee('https://www.facebook.com/tr?id=1513020830684550&ev=PageView&noscript=1', false);
+                ->assertSee('https://www.facebook.com/tr?id=1376667497753502&ev=PageView&noscript=1', false);
         }
 
         $client = \App\Models\BankClient::create([
@@ -140,11 +140,11 @@ class RoutingTest extends TestCase
             ->get('/es/portal')
             ->assertOk()
             ->assertSee('https://connect.facebook.net/en_US/fbevents.js', false)
-            ->assertSee("fbq('init', \"1513020830684550\")", false)
+            ->assertSee("fbq('init', \"1376667497753502\")", false)
             ->assertSee("fbq('track', 'PageView')", false);
 
         $loginHtml = view('portal.login')->render();
-        $this->assertStringContainsString("fbq('init', \"1513020830684550\")", $loginHtml);
+        $this->assertStringContainsString("fbq('init', \"1376667497753502\")", $loginHtml);
     }
 
     public function test_legal_pages_contain_the_representative_example_source(): void
