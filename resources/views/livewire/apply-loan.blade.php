@@ -153,5 +153,5 @@
     </div>
 
     <p class="text-small mt-4 flex items-center justify-center gap-2"><x-icon name="lock" class="size-4 text-brand-600" /> {{ __('form.secure_note') }}</p>
-    <x-legal-example compact class="mt-6" />
+    <x-legal-example class="mt-6" />
 </div>

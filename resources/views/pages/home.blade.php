@@ -162,6 +162,15 @@
 
     <x-cta-banner :title="__('home.cta.title')" :text="__('home.cta.text')" :cta="__('home.hero.cta')" :href="route('apply')" />
 
+    @if ($country->example())
+        <section class="border-b border-line bg-surface-2 py-8 md:py-10" aria-labelledby="legal-disclosure-title">
+            <div class="container-pf max-w-[900px]">
+                <h2 id="legal-disclosure-title" class="{{ $h2 }} mb-4 md:text-center">{{ __('legal_example.aria') }}</h2>
+                <x-legal-example class="bg-white shadow-card" />
+            </div>
+        </section>
+    @endif
+
     {{-- FAQ --}}
     <section class="py-10 md:py-16">
         <div class="container-pf">
