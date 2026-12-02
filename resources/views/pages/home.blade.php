@@ -90,7 +90,7 @@
                     </div>
                 </div>
 
-                <x-legal-example compact plain class="mt-4" />
+                <x-legal-example compact class="mt-4 bg-white/95 shadow-card" />
             </div>
         </div>
     </section>

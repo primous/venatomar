@@ -86,11 +86,27 @@ class RoutingTest extends TestCase
 
     public function test_no_invented_figures_when_config_is_placeholder(): void
     {
-        $html = $this->get('/es')->getContent();
+        $deHtml = $this->get('/de')->getContent();
+        $this->assertStringNotContainsString('[MONTANT_MAX', $deHtml);
+        $this->assertStringNotContainsString('Effektiver Jahreszins mindestens', $deHtml);
+        $this->assertStringNotContainsString('Repräsentatives Beispiel:', $deHtml);
+
+        config(['venatomar.loan.es.apr_min' => '[TAE_MIN_ES]']);
+        $esHtml = $this->get('/es')->getContent();
         // Placeholders hide the figures instead of printing them.
-        $this->assertStringNotContainsString('[MONTANT_MAX', $html);
-        $this->assertStringNotContainsString('TAE mínima', $html);
-        $this->assertStringContainsString('préstamo personal directo', $html);
+        $this->assertStringNotContainsString('[MONTANT_MAX', $esHtml);
+        $this->assertStringNotContainsString('TAE mínima', $esHtml);
+        $this->assertStringContainsString('préstamo personal directo', $esHtml);
+    }
+
+    public function test_spain_personal_loan_disclosures_are_visible_on_landing_pages(): void
+    {
+        foreach (['/es', '/es/apply-loan', '/es/solicitar', '/es/solicitar-emprestimo', '/es/legal/terminos-y-condiciones'] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('Plazos de 3 a 120 meses. TAE mínima 3,5 %, TAE máxima 19,9 %.', false)
+                ->assertSee('10.362,72', false);
+        }
     }
 
     public function test_figures_are_shown_from_config_only(): void

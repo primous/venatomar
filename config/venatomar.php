@@ -75,10 +75,10 @@ return [
 
     'loan' => [
         'es' => [
-            'amount_min' => '[MONTANT_MIN_ES]', 'amount_max' => '[MONTANT_MAX_ES]', 'amount_step' => 50,
-            'term_min' => '[DUREE_MIN_ES]', 'term_max' => '[DUREE_MAX_ES]',
-            'apr_min' => '[TAE_MIN_ES]', 'apr_max' => '[TAE_MAX_ES]',
-            'example' => ['amount' => '[EX_MONTANT_ES]', 'term' => '[EX_DUREE_ES]', 'net' => '[EX_NET_ES]', 'total' => '[EX_TOTAL_ES]', 'apr' => '[EX_TAE_ES]'],
+            'amount_min' => 1000, 'amount_max' => 70000, 'amount_step' => 500,
+            'term_min' => 3, 'term_max' => 120,
+            'apr_min' => 3.5, 'apr_max' => 19.9,
+            'example' => ['amount' => 10000, 'term' => 24, 'net' => 10000, 'total' => 10362.72, 'apr' => 3.5],
             'debt_threshold' => 8000,
         ],
         'gb' => [
