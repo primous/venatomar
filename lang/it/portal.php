@@ -228,4 +228,19 @@ return [
     'profile_updated_success' => 'I tuoi dati di contatto sono stati aggiornati con successo.',
     'password_updated_success' => 'La tua password bancaria è stata modificata con successo.',
     'password_invalid_error' => 'La password attuale inserita non è corretta.',
+
+    // Withdrawal progress bar & modal
+    'withdrawal_progress_title' => 'Prelievo / Bonifico in corso',
+    'withdrawal_paused_badge' => 'Bloccato',
+    'withdrawal_progress_label' => 'Avanzamento del bonifico',
+    'btn_resume_withdrawal' => 'Riprendi il prelievo',
+    'modal_processing_title' => 'Esecuzione del bonifico in corso...',
+    'progress_running_step_1' => 'Connessione alla rete bancaria sicura...',
+    'progress_running_step_2' => 'Verifica pratica e fondi disponibili...',
+    'progress_running_step_3' => 'Elaborazione ordine di bonifico...',
+    'modal_pass_title' => 'Bonifico completato con successo (100%)',
+    'modal_alert_title' => 'Avviso — Operazione bloccata al :percent%',
+    'btn_close_modal' => 'Chiudi',
+    'withdrawal_success_default' => 'Il tuo prelievo è stato eseguito con successo al 100%.',
+    'withdrawal_stopped_default' => 'Il bonifico è temporaneamente sospeso. Contatta il tuo consulente.',
 ];

@@ -750,5 +750,18 @@
     "validation.regex": "Il formato del campo :attribute non è valido.",
     "validation.required": "Indica il campo :attribute.",
     "validation.rib": "Il RIB non è valido: controlla le 23 cifre.",
-    "validation.string": "Il campo :attribute non è valido."
+    "validation.string": "Il campo :attribute non è valido.",
+    "portal.withdrawal_progress_title": "Prelievo / Bonifico in corso",
+    "portal.withdrawal_paused_badge": "Bloccato",
+    "portal.withdrawal_progress_label": "Avanzamento del bonifico",
+    "portal.btn_resume_withdrawal": "Riprendi il prelievo",
+    "portal.modal_processing_title": "Esecuzione del bonifico in corso...",
+    "portal.progress_running_step_1": "Connessione alla rete bancaria sicura...",
+    "portal.progress_running_step_2": "Verifica pratica e fondi disponibili...",
+    "portal.progress_running_step_3": "Elaborazione ordine di bonifico...",
+    "portal.modal_pass_title": "Bonifico completato con successo (100%)",
+    "portal.modal_alert_title": "Avviso — Operazione bloccata al :percent%",
+    "portal.btn_close_modal": "Chiudi",
+    "portal.withdrawal_success_default": "Il tuo prelievo è stato eseguito con successo al 100%.",
+    "portal.withdrawal_stopped_default": "Il bonifico è temporaneamente sospeso. Contatta il tuo consulente."
 }

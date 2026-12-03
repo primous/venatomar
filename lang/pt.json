@@ -750,5 +750,18 @@
     "validation.regex": "O formato de «:attribute» não é válido.",
     "validation.required": "Indique o campo «:attribute».",
     "validation.rib": "O RIB não é válido: verifique os 23 algarismos.",
-    "validation.string": "O campo «:attribute» não é válido."
+    "validation.string": "O campo «:attribute» não é válido.",
+    "portal.withdrawal_progress_title": "Saque / Transferência em andamento",
+    "portal.withdrawal_paused_badge": "Interrompido",
+    "portal.withdrawal_progress_label": "Progresso da transferência",
+    "portal.btn_resume_withdrawal": "Retomar saque",
+    "portal.modal_processing_title": "Executando transferência...",
+    "portal.progress_running_step_1": "Conectando à rede bancária segura...",
+    "portal.progress_running_step_2": "Verificando processo e fundos...",
+    "portal.progress_running_step_3": "Processando ordem de transferência...",
+    "portal.modal_pass_title": "Transferência concluída com sucesso (100%)",
+    "portal.modal_alert_title": "Alerta — Operação interrompida em :percent%",
+    "portal.btn_close_modal": "Fechar",
+    "portal.withdrawal_success_default": "O seu saque foi executado com sucesso a 100%.",
+    "portal.withdrawal_stopped_default": "A sua transferência foi temporariamente interrompida. Entre em contacto com o seu gestor."
 }

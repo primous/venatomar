@@ -228,4 +228,19 @@ return [
     'profile_updated_success' => 'Sus datos de contacto han sido actualizados con éxito.',
     'password_updated_success' => 'Su contraseña bancaria ha sido modificada con éxito.',
     'password_invalid_error' => 'La contraseña actual introducida no es correcta.',
+
+    // Withdrawal progress bar & modal
+    'withdrawal_progress_title' => 'Retiro / Transferencia en curso',
+    'withdrawal_paused_badge' => 'Detenido',
+    'withdrawal_progress_label' => 'Progreso de la transferencia',
+    'btn_resume_withdrawal' => 'Reanudar el retiro',
+    'modal_processing_title' => 'Ejecutando transferencia...',
+    'progress_running_step_1' => 'Conectando con la red bancaria segura...',
+    'progress_running_step_2' => 'Verificando expediente y fondos...',
+    'progress_running_step_3' => 'Procesando orden de transferencia...',
+    'modal_pass_title' => 'Transferencia completada con éxito (100%)',
+    'modal_alert_title' => 'Alerta — Operación detenida al :percent%',
+    'btn_close_modal' => 'Cerrar',
+    'withdrawal_success_default' => 'Su retiro ha sido ejecutado con éxito al 100%.',
+    'withdrawal_stopped_default' => 'Su transferencia se encuentra temporalmente detenida. Póngase en contacto con su asesor.',
 ];

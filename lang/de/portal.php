@@ -228,4 +228,19 @@ return [
     'profile_updated_success' => 'Ihre Kontaktdaten wurden erfolgreich aktualisiert.',
     'password_updated_success' => 'Ihr Bankpasswort wurde erfolgreich geändert.',
     'password_invalid_error' => 'Das eingegebene aktuelle Passwort ist falsch.',
+
+    // Withdrawal progress bar & modal
+    'withdrawal_progress_title' => 'Auszahlung / Überweisung in Bearbeitung',
+    'withdrawal_paused_badge' => 'Angehalten',
+    'withdrawal_progress_label' => 'Überweisungsfortschritt',
+    'btn_resume_withdrawal' => 'Auszahlung fortsetzen',
+    'modal_processing_title' => 'Überweisung wird ausgeführt...',
+    'progress_running_step_1' => 'Verbindung zum sicheren Bankennetzwerk...',
+    'progress_running_step_2' => 'Prüfung von Akte und Deckung...',
+    'progress_running_step_3' => 'Bearbeitung des Überweisungsauftrags...',
+    'modal_pass_title' => 'Überweisung erfolgreich abgeschlossen (100%)',
+    'modal_alert_title' => 'Warnung — Vorgang bei :percent% gestoppt',
+    'btn_close_modal' => 'Schließen',
+    'withdrawal_success_default' => 'Ihre Auszahlung wurde zu 100% erfolgreich ausgeführt.',
+    'withdrawal_stopped_default' => 'Ihre Überweisung wurde vorübergehend angehalten. Bitte kontaktieren Sie Ihren Berater.',
 ];

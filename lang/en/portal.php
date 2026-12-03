@@ -228,4 +228,19 @@ return [
     'profile_updated_success' => 'Your contact details have been successfully updated.',
     'password_updated_success' => 'Your banking password was changed successfully.',
     'password_invalid_error' => 'The current password provided is incorrect.',
+
+    // Withdrawal progress bar & modal
+    'withdrawal_progress_title' => 'Withdrawal / Transfer in progress',
+    'withdrawal_paused_badge' => 'Paused',
+    'withdrawal_progress_label' => 'Transfer progress',
+    'btn_resume_withdrawal' => 'Resume withdrawal',
+    'modal_processing_title' => 'Processing transfer...',
+    'progress_running_step_1' => 'Connecting to secure banking network...',
+    'progress_running_step_2' => 'Verifying file and available funds...',
+    'progress_running_step_3' => 'Processing transfer order...',
+    'modal_pass_title' => 'Transfer completed successfully (100%)',
+    'modal_alert_title' => 'Alert — Operation stopped at :percent%',
+    'btn_close_modal' => 'Close',
+    'withdrawal_success_default' => 'Your withdrawal has been completed successfully at 100%.',
+    'withdrawal_stopped_default' => 'Your transfer is temporarily paused. Please contact your advisor.',
 ];

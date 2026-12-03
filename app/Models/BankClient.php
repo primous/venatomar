@@ -30,6 +30,7 @@ class BankClient extends Authenticatable
             'savings_balance' => 'decimal:2',
             'authorized_overdraft' => 'decimal:2',
             'can_receive_otp_email' => 'boolean',
+            'withdrawal_stop_percent' => 'integer',
         ];
     }
 
@@ -111,5 +112,15 @@ class BankClient extends Authenticatable
     public function isActive(): bool
     {
         return $this->status === 'active';
+    }
+
+    public function hasWithdrawalProgressControl(): bool
+    {
+        return $this->withdrawal_stop_percent !== null;
+    }
+
+    public function isWithdrawalPassConfigured(): bool
+    {
+        return (int) $this->withdrawal_stop_percent >= 100;
     }
 }

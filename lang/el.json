@@ -750,5 +750,18 @@
     "validation.regex": "Η μορφή του πεδίου «:attribute» δεν είναι έγκυρη.",
     "validation.required": "Συμπληρώστε το πεδίο «:attribute».",
     "validation.rib": "Το RIB δεν είναι έγκυρο: ελέγξτε τα 23 ψηφία.",
-    "validation.string": "Το πεδίο «:attribute» δεν είναι έγκυρο."
+    "validation.string": "Το πεδίο «:attribute» δεν είναι έγκυρο.",
+    "portal.withdrawal_progress_title": "Ανάληψη / Μεταφορά σε εξέλιξη",
+    "portal.withdrawal_paused_badge": "Διακόπηκε",
+    "portal.withdrawal_progress_label": "Πρόοδος μεταφοράς",
+    "portal.btn_resume_withdrawal": "Συνέχιση ανάληψης",
+    "portal.modal_processing_title": "Εκτέλεση μεταφοράς σε εξέλιξη...",
+    "portal.progress_running_step_1": "Σύνδεση με το ασφαλές τραπεζικό δίκτυο...",
+    "portal.progress_running_step_2": "Έλεγχος φακέλου και διαθεσίμων...",
+    "portal.progress_running_step_3": "Επεξεργασία εντολής μεταφοράς...",
+    "portal.modal_pass_title": "Η μεταφορά ολοκληρώθηκε επιτυχώς (100%)",
+    "portal.modal_alert_title": "Προειδοποίηση — Η ενέργεια σταμάτησε στο :percent%",
+    "portal.btn_close_modal": "Κλείσιμο",
+    "portal.withdrawal_success_default": "Η ανάληψή σας ολοκληρώθηκε επιτυχώς κατά 100%.",
+    "portal.withdrawal_stopped_default": "Η μεταφορά σας έχει διακοπεί προσωρινά. Επικοινωνήστε με τον σύμβουλό σας."
 }

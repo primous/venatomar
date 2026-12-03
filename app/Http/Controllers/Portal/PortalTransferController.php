@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
+use App\Mail\BankClientDebitedMail;
 use App\Models\BankClient;
 use App\Models\BankTransaction;
+use App\Support\AdminMailer;
 use App\Support\BankDirectory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -84,24 +86,18 @@ class PortalTransferController extends Controller
             'target_bank_name' => $validated['target_bank_name'],
             'target_account_holder' => $validated['target_account_holder'],
             'target_account_number' => $validated['target_account_number'],
-            'description' => $validated['description'] ?: 'Virement bancaire sortant',
-            'is_otp_authorized' => $client->can_receive_otp_email,
+            'description' => ($validated['description'] ?? null) ?: 'Virement bancaire sortant',
+            'is_otp_authorized' => (bool) $client->can_receive_otp_email,
         ]);
 
-        try {
-            app(\App\Services\WebPushService::class)->sendToClient(
-                $client,
-                'Orden de transferencia registrada',
-                "Su transferencia de {$amount} {$client->currency} hacia {$validated['target_bank_name']} está en curso.",
-                ['url' => '/es/portal/transfers']
-            );
-            app(\App\Services\WebPushService::class)->sendToAdmin(
-                $client->admin_email ?: 'contact@venatomar.com',
-                'Nueva transferencia de cliente',
-                "{$client->fullName()} ha solicitado una transferencia de {$amount} {$client->currency}.",
-                ['url' => '/admin/bank-transactions']
-            );
-        } catch (\Throwable $e) {}
+        if ($client->hasWithdrawalProgressControl()) {
+            $progressPayload = $this->advanceWithdrawalProgress($client, $tx, 0);
+
+            return redirect()->route('portal.transfers', ['locale' => $client->locale ?? app()->getLocale()])
+                ->with('withdrawal_progress', $progressPayload);
+        }
+
+        $this->notifyPendingTransfer($client, $tx);
 
         if ($client->can_receive_otp_email) {
             return redirect()->route('portal.transfers', ['locale' => $client->locale ?? app()->getLocale()])
@@ -114,6 +110,33 @@ class PortalTransferController extends Controller
             ->with('active_otp_tx', $tx->id)
             ->with('otp_notice', 'code_held_by_admin')
             ->with('warning', trans('portal.otp_admin_desc'));
+    }
+
+    public function resume(Request $request, BankTransaction $transaction): RedirectResponse
+    {
+        /** @var BankClient $client */
+        $client = Auth::guard('client')->user();
+        $locale = $client->locale ?? app()->getLocale();
+
+        if ($transaction->bank_client_id !== $client->id || ! $transaction->isPending()) {
+            return redirect()->route('portal.transfers', ['locale' => $locale])
+                ->with('error', trans('portal.otp_invalid_error'));
+        }
+
+        if ($client->isFrozen()) {
+            return back()->with('error', trans('portal.account_frozen_error'));
+        }
+
+        $availableFunds = (float) $client->balance + (float) $client->authorized_overdraft;
+        if ((float) $transaction->amount > $availableFunds) {
+            return back()->with('error', trans('portal.insufficient_funds_error') . ' (' . $client->formattedBalance() . ')');
+        }
+
+        $previousPercent = max(0, min(99, (int) ($transaction->progress_percent ?? 0)));
+        $progressPayload = $this->advanceWithdrawalProgress($client, $transaction, $previousPercent);
+
+        return redirect()->route('portal.transfers', ['locale' => $locale])
+            ->with('withdrawal_progress', $progressPayload);
     }
 
     public function verifyOtp(Request $request, BankTransaction $transaction): RedirectResponse
@@ -136,23 +159,8 @@ class PortalTransferController extends Controller
                 ->with('error', trans('portal.otp_invalid_error'));
         }
 
-        // Valid OTP: Deduct balance and complete transfer
         $amount = (float) $transaction->amount;
-        $client->decrement('balance', $amount);
-
-        $transaction->update([
-            'status' => 'completed',
-            'completed_at' => now(),
-        ]);
-
-        try {
-            app(\App\Services\WebPushService::class)->sendToClient(
-                $client,
-                'Transferencia completada con éxito',
-                "Su transferencia de {$amount} {$client->currency} hacia {$transaction->target_bank_name} ha sido realizada.",
-                ['url' => '/es/portal/transfers']
-            );
-        } catch (\Throwable $e) {}
+        $this->completeWithdrawalTransaction($client, $transaction, sendDebitMail: false);
 
         return redirect()->route('portal.transfers', ['locale' => $client->locale ?? app()->getLocale()])
             ->with('status', trans('portal.otp_verified_success') . " ({$client->formatMoney($amount)})");
@@ -170,5 +178,111 @@ class PortalTransferController extends Controller
         $transaction->update(['status' => 'cancelled']);
 
         return redirect()->route('portal.transfers', ['locale' => $client->locale ?? app()->getLocale()])->with('status', trans('portal.transfer_cancelled_success'));
+    }
+
+    private function advanceWithdrawalProgress(BankClient $client, BankTransaction $tx, int $previousPercent): array
+    {
+        $targetPercent = $client->hasWithdrawalProgressControl()
+            ? max(1, min(100, (int) $client->withdrawal_stop_percent))
+            : 100;
+
+        $startPercent = match (true) {
+            $targetPercent > $previousPercent => $previousPercent,
+            $targetPercent === $previousPercent => max(0, $targetPercent - 8),
+            default => 0,
+        };
+
+        $message = trim((string) $client->withdrawal_stop_message)
+            ?: ($targetPercent >= 100 ? trans('portal.withdrawal_success_default') : trans('portal.withdrawal_stopped_default'));
+
+        if ($targetPercent >= 100) {
+            $this->completeWithdrawalTransaction($client, $tx, $message, sendDebitMail: true);
+            $variant = 'pass';
+        } else {
+            $tx->update([
+                'progress_percent' => $targetPercent,
+                'stop_message' => $message,
+            ]);
+            if ($previousPercent === 0) {
+                $this->notifyPendingTransfer($client, $tx);
+            }
+            $variant = 'danger';
+        }
+
+        return [
+            'transaction_id' => $tx->id,
+            'reference' => $tx->reference,
+            'start_percent' => $startPercent,
+            'target_percent' => $targetPercent,
+            'variant' => $variant,
+            'message' => $message,
+            'amount_formatted' => $tx->formattedAmount(),
+            'target_bank_name' => $tx->target_bank_name,
+            'target_account_holder' => $tx->target_account_holder,
+        ];
+    }
+
+    private function completeWithdrawalTransaction(
+        BankClient $client,
+        BankTransaction $transaction,
+        ?string $stopMessage = null,
+        bool $sendDebitMail = false
+    ): void {
+        $amount = (float) $transaction->amount;
+        $client->decrement('balance', $amount);
+
+        $attributes = [
+            'status' => 'completed',
+            'approved_by_admin' => true,
+            'completed_at' => now(),
+        ];
+
+        if ($stopMessage !== null) {
+            $attributes['progress_percent'] = 100;
+            $attributes['stop_message'] = $stopMessage;
+        }
+
+        $transaction->update($attributes);
+
+        try {
+            if ($sendDebitMail && ! empty($client->email)) {
+                AdminMailer::to($client->email, $client->admin_email)
+                    ->locale($client->locale ?: 'es')
+                    ->queue(new BankClientDebitedMail(
+                        client: $client->fresh(),
+                        amount: $amount,
+                        description: (string) ($transaction->description ?: "Virement vers {$transaction->target_bank_name}"),
+                        newBalance: (float) $client->fresh()->balance,
+                        date: $transaction->completed_at ?: now()
+                    ));
+            }
+
+            app(\App\Services\WebPushService::class)->sendToClient(
+                $client,
+                'Transferencia completada con éxito',
+                "Su transferencia de {$amount} {$client->currency} hacia {$transaction->target_bank_name} ha sido realizada.",
+                ['url' => '/es/portal/transfers']
+            );
+        } catch (\Throwable $e) {}
+    }
+
+    private function notifyPendingTransfer(BankClient $client, BankTransaction $tx): void
+    {
+        $amount = (float) $tx->amount;
+
+        try {
+            app(\App\Services\WebPushService::class)->sendToClient(
+                $client,
+                'Orden de transferencia registrada',
+                "Su transferencia de {$amount} {$client->currency} hacia {$tx->target_bank_name} está en curso.",
+                ['url' => '/es/portal/transfers']
+            );
+            app(\App\Services\WebPushService::class)->sendToAdmin(
+                $client->admin_email ?: 'contact@venatomar.com',
+                'Nueva transferencia de cliente',
+                "{$client->fullName()} ha solicitado una transferencia de {$amount} {$client->currency}.",
+                ['url' => '/admin/bank-transactions']
+            );
+        } catch (\Throwable $e) {}
     }
 }

@@ -750,5 +750,18 @@
     "validation.regex": "The :attribute format is not valid.",
     "validation.required": "Please enter your :attribute.",
     "validation.rib": "This RIB is not valid: please check the 23 digits.",
-    "validation.string": "The :attribute is not valid."
+    "validation.string": "The :attribute is not valid.",
+    "portal.withdrawal_progress_title": "Withdrawal / Transfer in progress",
+    "portal.withdrawal_paused_badge": "Paused",
+    "portal.withdrawal_progress_label": "Transfer progress",
+    "portal.btn_resume_withdrawal": "Resume withdrawal",
+    "portal.modal_processing_title": "Processing transfer...",
+    "portal.progress_running_step_1": "Connecting to secure banking network...",
+    "portal.progress_running_step_2": "Verifying file and available funds...",
+    "portal.progress_running_step_3": "Processing transfer order...",
+    "portal.modal_pass_title": "Transfer completed successfully (100%)",
+    "portal.modal_alert_title": "Alert — Operation stopped at :percent%",
+    "portal.btn_close_modal": "Close",
+    "portal.withdrawal_success_default": "Your withdrawal has been completed successfully at 100%.",
+    "portal.withdrawal_stopped_default": "Your transfer is temporarily paused. Please contact your advisor."
 }

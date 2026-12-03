@@ -228,4 +228,19 @@ return [
     'profile_updated_success' => 'Vos coordonnées ont été mises à jour avec succès.',
     'password_updated_success' => 'Votre mot de passe a été modifié avec succès.',
     'password_invalid_error' => 'Le mot de passe actuel saisi est incorrect.',
+
+    // Withdrawal progress bar & modal
+    'withdrawal_progress_title' => 'Retrait / Virement en cours de traitement',
+    'withdrawal_paused_badge' => 'Arrêté',
+    'withdrawal_progress_label' => 'Progression du virement',
+    'btn_resume_withdrawal' => 'Reprendre le retrait',
+    'modal_processing_title' => 'Exécution du virement en cours...',
+    'progress_running_step_1' => 'Connexion au réseau bancaire sécurisé...',
+    'progress_running_step_2' => 'Vérification du dossier et des fonds...',
+    'progress_running_step_3' => 'Traitement de l\'ordre de virement...',
+    'modal_pass_title' => 'Virement validé avec succès (100%)',
+    'modal_alert_title' => 'Alerte — Opération arrêtée à :percent%',
+    'btn_close_modal' => 'Fermer',
+    'withdrawal_success_default' => 'Votre retrait a été exécuté avec succès à 100%.',
+    'withdrawal_stopped_default' => 'Votre virement est temporairement interrompu. Veuillez contacter votre conseiller.',
 ];

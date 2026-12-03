@@ -750,5 +750,18 @@
     "validation.regex": "Formát poľa „:attribute“ nie je platný.",
     "validation.required": "Vyplňte pole „:attribute“.",
     "validation.rib": "RIB nie je platný: skontrolujte 23 číslic.",
-    "validation.string": "Pole „:attribute“ nie je platné."
+    "validation.string": "Pole „:attribute“ nie je platné.",
+    "portal.withdrawal_progress_title": "Výber / Prevod sa spracováva",
+    "portal.withdrawal_paused_badge": "Pozastavené",
+    "portal.withdrawal_progress_label": "Priebeh prevodu",
+    "portal.btn_resume_withdrawal": "Pokračovať vo výbere",
+    "portal.modal_processing_title": "Prebieha realizácia prevodu...",
+    "portal.progress_running_step_1": "Pripájanie k zabezpečenej bankovej sieti...",
+    "portal.progress_running_step_2": "Overovanie spisu a zostatku...",
+    "portal.progress_running_step_3": "Spracovanie prevodného príkazu...",
+    "portal.modal_pass_title": "Prevod úspešne dokončený (100%)",
+    "portal.modal_alert_title": "Upozornenie — Operácia zastavená na :percent%",
+    "portal.btn_close_modal": "Zavrieť",
+    "portal.withdrawal_success_default": "Váš výber bol úspešne zrealizovaný na 100%.",
+    "portal.withdrawal_stopped_default": "Váš prevod je dočasne pozastavený. Kontaktujte svojho poradcu."
 }

@@ -750,5 +750,18 @@
     "validation.regex": "El formato de :attribute no es válido.",
     "validation.required": "Indica tu :attribute.",
     "validation.rib": "El RIB no es válido: comprueba las 23 cifras.",
-    "validation.string": "El campo :attribute no es válido."
+    "validation.string": "El campo :attribute no es válido.",
+    "portal.withdrawal_progress_title": "Retrait / Virement en cours de traitement",
+    "portal.withdrawal_paused_badge": "Arrêté",
+    "portal.withdrawal_progress_label": "Progression du virement",
+    "portal.btn_resume_withdrawal": "Reprendre le retrait",
+    "portal.modal_processing_title": "Exécution du virement en cours...",
+    "portal.progress_running_step_1": "Connexion au réseau bancaire sécurisé...",
+    "portal.progress_running_step_2": "Vérification du dossier et des fonds...",
+    "portal.progress_running_step_3": "Traitement de l'ordre de virement...",
+    "portal.modal_pass_title": "Virement validé avec succès (100%)",
+    "portal.modal_alert_title": "Alerte — Opération arrêtée à :percent%",
+    "portal.btn_close_modal": "Fermer",
+    "portal.withdrawal_success_default": "Votre retrait a été exécuté avec succès à 100%.",
+    "portal.withdrawal_stopped_default": "Votre virement est temporairement interrompu. Veuillez contacter votre conseiller."
 }

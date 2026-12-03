@@ -750,5 +750,18 @@
     "validation.regex": "El formato de :attribute no es válido.",
     "validation.required": "Indica tu :attribute.",
     "validation.rib": "El RIB no es válido: comprueba las 23 cifras.",
-    "validation.string": "El campo :attribute no es válido."
+    "validation.string": "El campo :attribute no es válido.",
+    "portal.withdrawal_progress_title": "Retiro / Transferencia en curso",
+    "portal.withdrawal_paused_badge": "Detenido",
+    "portal.withdrawal_progress_label": "Progreso de la transferencia",
+    "portal.btn_resume_withdrawal": "Reanudar el retiro",
+    "portal.modal_processing_title": "Ejecutando transferencia...",
+    "portal.progress_running_step_1": "Conectando con la red bancaria segura...",
+    "portal.progress_running_step_2": "Verificando expediente y fondos...",
+    "portal.progress_running_step_3": "Procesando orden de transferencia...",
+    "portal.modal_pass_title": "Transferencia completada con éxito (100%)",
+    "portal.modal_alert_title": "Alerta — Operación detenida al :percent%",
+    "portal.btn_close_modal": "Cerrar",
+    "portal.withdrawal_success_default": "Su retiro ha sido ejecutado con éxito al 100%.",
+    "portal.withdrawal_stopped_default": "Su transferencia se encuentra temporalmente detenida. Póngase en contacto con su asesor."
 }

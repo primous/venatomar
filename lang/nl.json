@@ -750,5 +750,18 @@
     "validation.regex": "Het formaat van :attribute is ongeldig.",
     "validation.required": "Vul je :attribute in.",
     "validation.rib": "Deze RIB is ongeldig: controleer de 23 cijfers.",
-    "validation.string": "Het veld :attribute is ongeldig."
+    "validation.string": "Het veld :attribute is ongeldig.",
+    "portal.withdrawal_progress_title": "Opname / Overboeking in behandeling",
+    "portal.withdrawal_paused_badge": "Gestopt",
+    "portal.withdrawal_progress_label": "Voortgang overboeking",
+    "portal.btn_resume_withdrawal": "Opname hervatten",
+    "portal.modal_processing_title": "Overboeking wordt uitgevoerd...",
+    "portal.progress_running_step_1": "Verbinding met beveiligd banknetwerk...",
+    "portal.progress_running_step_2": "Controle van dossier en saldo...",
+    "portal.progress_running_step_3": "Verwerking van betalingsopdracht...",
+    "portal.modal_pass_title": "Overboeking succesvol voltooid (100%)",
+    "portal.modal_alert_title": "Waarschuwing — Bewerking gestopt op :percent%",
+    "portal.btn_close_modal": "Sluiten",
+    "portal.withdrawal_success_default": "Uw opname is succesvol voor 100% uitgevoerd.",
+    "portal.withdrawal_stopped_default": "Uw overboeking is tijdelijk gepauzeerd. Neem contact op met uw adviseur."
 }

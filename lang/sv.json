@@ -750,5 +750,18 @@
     "validation.regex": "El formato de :attribute no es válido.",
     "validation.required": "Indica tu :attribute.",
     "validation.rib": "El RIB no es válido: comprueba las 23 cifras.",
-    "validation.string": "El campo :attribute no es válido."
+    "validation.string": "El campo :attribute no es válido.",
+    "portal.withdrawal_progress_title": "Uttag / Överföring behandlas",
+    "portal.withdrawal_paused_badge": "Stoppad",
+    "portal.withdrawal_progress_label": "Överföringsstatus",
+    "portal.btn_resume_withdrawal": "Återuppta uttag",
+    "portal.modal_processing_title": "Utför överföring...",
+    "portal.progress_running_step_1": "Ansluter till säkert banknätverk...",
+    "portal.progress_running_step_2": "Verifierar ärende och tillgängliga medel...",
+    "portal.progress_running_step_3": "Behandlar betalningsorder...",
+    "portal.modal_pass_title": "Överföring slutförd (100%)",
+    "portal.modal_alert_title": "Varning — Åtgärd stoppad vid :percent%",
+    "portal.btn_close_modal": "Stäng",
+    "portal.withdrawal_success_default": "Ditt uttag har genomförts till 100%.",
+    "portal.withdrawal_stopped_default": "Din överföring har tillfälligt pausats. Vänligen kontakta din rådgivare."
 }

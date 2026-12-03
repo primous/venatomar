@@ -534,6 +534,138 @@ class OnlineBankingTest extends TestCase
 
         $this->actingAs($admin)
             ->get('/admin/bank-clients/create')
-            ->assertSuccessful();
+            ->assertSuccessful()
+            ->assertSee('withdrawal_stop_percent')
+            ->assertSee('withdrawal_stop_message');
+    }
+
+    public function test_withdrawal_progress_stops_at_configured_percent_with_red_modal_and_resumes_to_pass(): void
+    {
+        Mail::fake();
+
+        $client = BankClient::create([
+            'first_name' => 'Lucia',
+            'last_name' => 'Torres',
+            'email' => 'lucia.progress@example.com',
+            'password' => Hash::make('Password123!'),
+            'country' => 'España',
+            'locale' => 'fr',
+            'currency' => 'EUR',
+            'balance' => 10000.00,
+            'withdrawal_stop_percent' => 45,
+            'withdrawal_stop_message' => 'Frais de dossier requis avant déblocage.',
+        ]);
+
+        // 1. Client initiates withdrawal -> stops at 45% with red alert modal
+        $response = $this->actingAs($client, 'client')
+            ->post(route('portal.transfers.store', ['locale' => 'fr']), [
+                'target_bank_name' => 'Banco Santander',
+                'target_account_holder' => 'Lucia Torres',
+                'target_account_number' => 'ES9121000418450200051332',
+                'amount' => 2500.00,
+                'description' => 'Retrait initial',
+            ]);
+
+        $response->assertRedirect(route('portal.transfers', ['locale' => 'fr']));
+        $response->assertSessionHas('withdrawal_progress', function (array $data) {
+            return $data['start_percent'] === 0
+                && $data['target_percent'] === 45
+                && $data['variant'] === 'danger'
+                && $data['message'] === 'Frais de dossier requis avant déblocage.';
+        });
+
+        $tx = BankTransaction::where('bank_client_id', $client->id)->firstOrFail();
+        $this->assertEquals('pending', $tx->status);
+        $this->assertEquals(45, $tx->progress_percent);
+        $this->assertEquals(10000.00, (float) $client->fresh()->balance);
+
+        $page1 = $this->actingAs($client, 'client')->get(route('portal.transfers', ['locale' => 'fr']));
+        $page1->assertSuccessful();
+        $page1->assertSee('Frais de dossier requis avant déblocage.');
+        $page1->assertSee('Reprendre le retrait');
+
+        // 2. Admin advances stop threshold to 80% with a new message -> client resumes (45% -> 80% red alert)
+        $client->update([
+            'withdrawal_stop_percent' => 80,
+            'withdrawal_stop_message' => 'Attestation fiscale obligatoire requise.',
+        ]);
+
+        $resume1 = $this->actingAs($client, 'client')
+            ->post(route('portal.transfers.resume', ['locale' => 'fr', 'transaction' => $tx]));
+
+        $resume1->assertRedirect(route('portal.transfers', ['locale' => 'fr']));
+        $resume1->assertSessionHas('withdrawal_progress', function (array $data) {
+            return $data['start_percent'] === 45
+                && $data['target_percent'] === 80
+                && $data['variant'] === 'danger'
+                && $data['message'] === 'Attestation fiscale obligatoire requise.';
+        });
+
+        $tx->refresh();
+        $this->assertEquals('pending', $tx->status);
+        $this->assertEquals(80, $tx->progress_percent);
+        $this->assertEquals(10000.00, (float) $client->fresh()->balance);
+
+        // 3. Admin sets 100% -> client resumes (80% -> 100% green PASS modal and completes)
+        $client->update([
+            'withdrawal_stop_percent' => 100,
+            'withdrawal_stop_message' => 'Votre virement a été validé avec succès.',
+        ]);
+
+        $resume2 = $this->actingAs($client, 'client')
+            ->post(route('portal.transfers.resume', ['locale' => 'fr', 'transaction' => $tx]));
+
+        $resume2->assertRedirect(route('portal.transfers', ['locale' => 'fr']));
+        $resume2->assertSessionHas('withdrawal_progress', function (array $data) {
+            return $data['start_percent'] === 80
+                && $data['target_percent'] === 100
+                && $data['variant'] === 'pass'
+                && $data['message'] === 'Votre virement a été validé avec succès.';
+        });
+
+        $tx->refresh();
+        $client->refresh();
+        $this->assertEquals('completed', $tx->status);
+        $this->assertEquals(100, $tx->progress_percent);
+        $this->assertEquals(7500.00, (float) $client->balance);
+
+        Mail::assertQueued(\App\Mail\BankClientDebitedMail::class, function ($mail) {
+            return $mail->hasTo('lucia.progress@example.com');
+        });
+    }
+
+    public function test_withdrawal_at_100_percent_renders_pass_modal_on_first_attempt(): void
+    {
+        Mail::fake();
+
+        $client = BankClient::create([
+            'first_name' => 'Javier',
+            'last_name' => 'Ruiz',
+            'email' => 'javier.pass@example.com',
+            'password' => Hash::make('Password123!'),
+            'country' => 'España',
+            'locale' => 'es',
+            'currency' => 'EUR',
+            'balance' => 4000.00,
+            'withdrawal_stop_percent' => 100,
+            'withdrawal_stop_message' => 'Transferencia aprobada y enviada.',
+        ]);
+
+        $response = $this->actingAs($client, 'client')
+            ->followingRedirects()
+            ->post(route('portal.transfers.store', ['locale' => 'es']), [
+                'target_bank_name' => 'BBVA',
+                'target_account_holder' => 'Javier Ruiz',
+                'target_account_number' => 'ES9121000418450200051332',
+                'amount' => 1500.00,
+            ]);
+
+        $response->assertSuccessful();
+        $response->assertSee('data-variant="pass"', false);
+        $response->assertSee('data-target-percent="100"', false);
+        $response->assertSee('Transferencia aprobada y enviada.');
+
+        $client->refresh();
+        $this->assertEquals(2500.00, (float) $client->balance);
     }
 }

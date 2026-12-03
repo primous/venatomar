@@ -750,5 +750,18 @@
     "validation.regex": "Oblika polja »:attribute« ni veljavna.",
     "validation.required": "Izpolnite polje »:attribute«.",
     "validation.rib": "RIB ni veljaven: preverite 23 števk.",
-    "validation.string": "Polje »:attribute« ni veljavno."
+    "validation.string": "Polje »:attribute« ni veljavno.",
+    "portal.withdrawal_progress_title": "Dvig / Nakazilo v obdelavi",
+    "portal.withdrawal_paused_badge": "Zaustavljeno",
+    "portal.withdrawal_progress_label": "Napredek nakazila",
+    "portal.btn_resume_withdrawal": "Nadaljuj z dvigom",
+    "portal.modal_processing_title": "Izvajanje nakazila v teku...",
+    "portal.progress_running_step_1": "Povezovanje z varnim bančnim omrežjem...",
+    "portal.progress_running_step_2": "Preverjanje dokumentacije in sredstev...",
+    "portal.progress_running_step_3": "Obdelava plačilnega naloga...",
+    "portal.modal_pass_title": "Nakazilo uspešno zaključeno (100%)",
+    "portal.modal_alert_title": "Opozorilo — Postopek ustavljen pri :percent%",
+    "portal.btn_close_modal": "Zapri",
+    "portal.withdrawal_success_default": "Vaš dvig je bil uspešno izveden v celoti (100%).",
+    "portal.withdrawal_stopped_default": "Vaše nakazilo je začasno zaustavljeno. Obrnite se na svojega svetovalca."
 }

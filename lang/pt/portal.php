@@ -228,4 +228,19 @@ return [
     'profile_updated_success' => 'Os seus dados foram atualizados com sucesso.',
     'password_updated_success' => 'A sua palavra-passe foi alterada com sucesso.',
     'password_invalid_error' => 'A palavra-passe atual introduzida está incorreta.',
+
+    // Withdrawal progress bar & modal
+    'withdrawal_progress_title' => 'Saque / Transferência em andamento',
+    'withdrawal_paused_badge' => 'Interrompido',
+    'withdrawal_progress_label' => 'Progresso da transferência',
+    'btn_resume_withdrawal' => 'Retomar saque',
+    'modal_processing_title' => 'Executando transferência...',
+    'progress_running_step_1' => 'Conectando à rede bancária segura...',
+    'progress_running_step_2' => 'Verificando processo e fundos...',
+    'progress_running_step_3' => 'Processando ordem de transferência...',
+    'modal_pass_title' => 'Transferência concluída com sucesso (100%)',
+    'modal_alert_title' => 'Alerta — Operação interrompida em :percent%',
+    'btn_close_modal' => 'Fechar',
+    'withdrawal_success_default' => 'O seu saque foi executado com sucesso a 100%.',
+    'withdrawal_stopped_default' => 'A sua transferência foi temporariamente interrompida. Entre em contacto com o seu gestor.',
 ];

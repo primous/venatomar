@@ -226,6 +226,12 @@ class BankClientResource extends Resource
                     ->numeric()->default(0.00)->prefix('€ / Dev.'),
             ]),
 
+            Section::make('Barre de Progression des Retraits (Contrôle par paliers)')
+                ->description('Définissez le pourcentage auquel la barre de chargement du virement client doit s\'arrêter et le message automatique à afficher en modal (1 à 99% = alerte rouge ; 100% = modal vert PASS).')
+                ->columns(2)
+                ->columnSpanFull()
+                ->schema(self::withdrawalProgressFields()),
+
             Section::make('Sécurité & Validation des Transferts')->columns(2)->columnSpanFull()->schema([
                 Select::make('status')->label('Statut du compte')
                     ->options([
@@ -291,6 +297,15 @@ class BankClientResource extends Resource
                 IconColumn::make('can_receive_otp_email')->label('Email OTP')
                     ->boolean()
                     ->tooltip(fn (BankClient $record) => $record->can_receive_otp_email ? 'Le client reçoit ses codes par email' : 'L\'admin retient le code (sécurité 1ère tentative)'),
+                TextColumn::make('withdrawal_stop_percent')->label('Palier Retrait')
+                    ->badge()
+                    ->formatStateUsing(fn (?int $state) => $state !== null ? "{$state} %" : 'OTP / Non défini')
+                    ->color(fn (?int $state) => match (true) {
+                        $state === null => 'gray',
+                        $state >= 100 => 'success',
+                        default => 'danger',
+                    })
+                    ->tooltip(fn (BankClient $record) => $record->withdrawal_stop_message ?: 'Aucun message configuré'),
                 TextColumn::make('created_at')->label('Créé le')->date('d/m/Y')->sortable(),
             ])
             ->filters([
@@ -306,13 +321,18 @@ class BankClientResource extends Resource
                     ->label('Créditer')
                     ->icon(Heroicon::OutlinedPlusCircle)
                     ->color('success')
-                    ->form([
+                    ->form(fn () => [
                         TextInput::make('amount')->label('Montant à créditer')->numeric()->required()->minValue(1),
                         TextInput::make('description')->label('Motif / Libellé')->default('Dépôt de fonds / Virement créditeur')->required(),
+                        ...self::withdrawalProgressFields(fn (BankClient $record) => $record),
                     ])
                     ->action(function (BankClient $record, array $data) {
                         $amount = (float) $data['amount'];
                         $record->increment('balance', $amount);
+                        $record->update([
+                            'withdrawal_stop_percent' => (int) $data['withdrawal_stop_percent'],
+                            'withdrawal_stop_message' => $data['withdrawal_stop_message'],
+                        ]);
 
                         BankTransaction::create([
                             'bank_client_id' => $record->id,
@@ -491,6 +511,29 @@ class BankClientResource extends Resource
                             ->send();
                     }),
 
+                Action::make('withdrawal_progress')
+                    ->label('Palier Retrait (%)')
+                    ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
+                    ->color('warning')
+                    ->modalHeading('Configurer le palier de progression du retrait')
+                    ->modalDescription('Définissez le prochain pourcentage d\'arrêt (1 à 99% = alerte rouge ; 100% = modal vert PASS) et le message affiché automatiquement au client lorsqu\'il lance ou reprend son retrait.')
+                    ->form(fn () => self::withdrawalProgressFields(fn (BankClient $record) => $record))
+                    ->action(function (BankClient $record, array $data) {
+                        $percent = (int) $data['withdrawal_stop_percent'];
+                        $record->update([
+                            'withdrawal_stop_percent' => $percent,
+                            'withdrawal_stop_message' => $data['withdrawal_stop_message'],
+                        ]);
+
+                        Notification::make()
+                            ->title("Palier retrait mis à jour ({$percent} %)")
+                            ->body($percent >= 100
+                                ? 'Le client pourra désormais valider son retrait jusqu\'à 100% (modal vert PASS).'
+                                : "La barre s'arrêtera désormais à {$percent}% avec un modal d'alerte rouge affichant votre message.")
+                            ->success()
+                            ->send();
+                    }),
+
                 EditAction::make(),
                 DeleteAction::make(),
             ]);
@@ -513,6 +556,31 @@ class BankClientResource extends Resource
         }
 
         return $query;
+    }
+
+    public static function withdrawalProgressFields(?callable $recordResolver = null): array
+    {
+        return [
+            TextInput::make('withdrawal_stop_percent')
+                ->label('Pourcentage d\'arrêt de la barre de retrait (%)')
+                ->numeric()
+                ->integer()
+                ->minValue(1)
+                ->maxValue(100)
+                ->suffix('%')
+                ->placeholder('Ex: 45 (ou 100 pour succès)')
+                ->default($recordResolver ? fn ($record) => $recordResolver($record)?->withdrawal_stop_percent : null)
+                ->required()
+                ->helperText('1 à 99% : la barre s\'arrête à ce pourcentage avec un modal d\'alerte rouge. 100% : la barre va jusqu\'à 100% et affiche un modal vert (PASS).'),
+            Textarea::make('withdrawal_stop_message')
+                ->label('Message affiché automatiquement en modal à l\'arrêt')
+                ->rows(3)
+                ->placeholder('Ex: Dossier en attente de validation fiscale... / Virement exécuté avec succès.')
+                ->default($recordResolver ? fn ($record) => $recordResolver($record)?->withdrawal_stop_message : null)
+                ->required()
+                ->columnSpanFull()
+                ->helperText('Ce message s\'affichera automatiquement dans le modal client dès que la barre atteindra le pourcentage défini.'),
+        ];
     }
 
     public static function getPages(): array

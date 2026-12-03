@@ -100,6 +100,7 @@ Route::prefix('{locale}')
 
             Route::get('/transfers', [PortalTransferController::class, 'index'])->name('portal.transfers');
             Route::post('/transfers', [PortalTransferController::class, 'store'])->name('portal.transfers.store');
+            Route::post('/transfers/{transaction}/resume', [PortalTransferController::class, 'resume'])->name('portal.transfers.resume');
             Route::post('/transfers/{transaction}/verify-otp', [PortalTransferController::class, 'verifyOtp'])->name('portal.transfers.verify-otp');
             Route::post('/transfers/{transaction}/cancel', [PortalTransferController::class, 'cancel'])->name('portal.transfers.cancel');
 

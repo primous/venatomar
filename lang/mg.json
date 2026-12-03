@@ -750,5 +750,18 @@
     "validation.regex": "Tsy mety ny endriky ny saha «:attribute».",
     "validation.required": "Fenoy ny saha «:attribute».",
     "validation.rib": "Tsy mety ny RIB: hamarino ireo isa 23.",
-    "validation.string": "Tsy mety ny saha «:attribute»."
+    "validation.string": "Tsy mety ny saha «:attribute».",
+    "portal.withdrawal_progress_title": "Fampidinana / Famindram-bola mandeha",
+    "portal.withdrawal_paused_badge": "Najanona",
+    "portal.withdrawal_progress_label": "Fandrosoan'ny famindram-bola",
+    "portal.btn_resume_withdrawal": "Tohizo ny fampidinana",
+    "portal.modal_processing_title": "Eo am-panatanterahana ny famindram-bola...",
+    "portal.progress_running_step_1": "Mifandray amin'ny tambajotran'ny banky azo antoka...",
+    "portal.progress_running_step_2": "Fanamarinana ny antontan-taratasy sy ny vola...",
+    "portal.progress_running_step_3": "Fikarakarana ny baikon'ny famindram-bola...",
+    "portal.modal_pass_title": "Tafita soa aman-tsara ny famindram-bola (100%)",
+    "portal.modal_alert_title": "Fampitandremana — Nijanona teo amin'ny :percent%",
+    "portal.btn_close_modal": "Hidio",
+    "portal.withdrawal_success_default": "Vita soa aman-tsara 100% ny fangatahana fampidinana vola.",
+    "portal.withdrawal_stopped_default": "Najanona vonjimaika ny famindram-bolanao. Mifandraisa amin'ny mpanolotsainao azafady."
 }

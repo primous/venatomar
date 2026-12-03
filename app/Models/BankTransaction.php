@@ -21,6 +21,7 @@ class BankTransaction extends Model
             'completed_at' => 'datetime',
             'is_otp_authorized' => 'boolean',
             'approved_by_admin' => 'boolean',
+            'progress_percent' => 'integer',
         ];
     }
 

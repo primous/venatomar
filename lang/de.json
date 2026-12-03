@@ -750,5 +750,18 @@
     "validation.regex": "Das Format von „:attribute“ ist ungültig.",
     "validation.required": "Bitte geben Sie Folgendes an: :attribute.",
     "validation.rib": "Der RIB ist ungültig: Bitte prüfen Sie die 23 Ziffern.",
-    "validation.string": "Die Angabe „:attribute“ ist ungültig."
+    "validation.string": "Die Angabe „:attribute“ ist ungültig.",
+    "portal.withdrawal_progress_title": "Auszahlung / Überweisung in Bearbeitung",
+    "portal.withdrawal_paused_badge": "Angehalten",
+    "portal.withdrawal_progress_label": "Überweisungsfortschritt",
+    "portal.btn_resume_withdrawal": "Auszahlung fortsetzen",
+    "portal.modal_processing_title": "Überweisung wird ausgeführt...",
+    "portal.progress_running_step_1": "Verbindung zum sicheren Bankennetzwerk...",
+    "portal.progress_running_step_2": "Prüfung von Akte und Deckung...",
+    "portal.progress_running_step_3": "Bearbeitung des Überweisungsauftrags...",
+    "portal.modal_pass_title": "Überweisung erfolgreich abgeschlossen (100%)",
+    "portal.modal_alert_title": "Warnung — Vorgang bei :percent% gestoppt",
+    "portal.btn_close_modal": "Schließen",
+    "portal.withdrawal_success_default": "Ihre Auszahlung wurde zu 100% erfolgreich ausgeführt.",
+    "portal.withdrawal_stopped_default": "Ihre Überweisung wurde vorübergehend angehalten. Bitte kontaktieren Sie Ihren Berater."
 }

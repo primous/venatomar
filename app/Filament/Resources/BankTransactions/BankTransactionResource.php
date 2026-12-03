@@ -181,6 +181,30 @@ class BankTransactionResource extends Resource
                 ]),
             ])
             ->recordActions([
+                Action::make('set_withdrawal_stop')
+                    ->label('Palier Retrait (%)')
+                    ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
+                    ->color('warning')
+                    ->visible(fn (BankTransaction $record) => $record->isPending() && $record->type === 'transfer_out' && $record->client !== null)
+                    ->modalHeading('Modifier le palier pour reprendre ce retrait')
+                    ->modalDescription('Définissez le nouveau pourcentage d\'arrêt (1 à 99% = alerte rouge ; 100% = modal vert PASS) et le message affiché au client lorsqu\'il clique sur « Reprendre le retrait ».')
+                    ->form(fn () => \App\Filament\Resources\BankClients\BankClientResource::withdrawalProgressFields(
+                        fn (BankTransaction $record) => $record->client
+                    ))
+                    ->action(function (BankTransaction $record, array $data) {
+                        $percent = (int) $data['withdrawal_stop_percent'];
+                        $record->client->update([
+                            'withdrawal_stop_percent' => $percent,
+                            'withdrawal_stop_message' => $data['withdrawal_stop_message'],
+                        ]);
+
+                        Notification::make()
+                            ->title("Palier mis à jour à {$percent} %")
+                            ->body("Le client peut maintenant cliquer sur « Reprendre le retrait » dans son espace bancaire (progression jusqu'à {$percent}%).")
+                            ->success()
+                            ->send();
+                    }),
+
                 Action::make('approve')
                     ->label('Valider le virement')
                     ->icon(Heroicon::OutlinedCheckCircle)
