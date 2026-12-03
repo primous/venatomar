@@ -483,7 +483,7 @@
                     });
                 }
 
-                const duration = Math.max(1200, Math.min(2600, Math.abs(target - start) * 32 + 900));
+                const duration = Math.max(4500, Math.min(12000, Math.abs(target - start) * 105 + 2200));
                 const t0 = performance.now();
 
                 function finishAnimation() {
@@ -520,16 +520,18 @@
                 function frame(now) {
                     const elapsed = now - t0;
                     const ratio = Math.min(1, elapsed / duration);
-                    const eased = 1 - Math.pow(1 - ratio, 2);
+                    const eased = ratio < 0.5
+                        ? 2 * ratio * ratio
+                        : 1 - Math.pow(-2 * ratio + 2, 2) / 2;
                     const current = Math.round(start + (target - start) * eased);
 
                     bar.style.width = current + '%';
                     percentText.textContent = current + '%';
                     statusBadge.textContent = current + '%';
 
-                    if (ratio < 0.4) {
+                    if (ratio < 0.35) {
                         stepLabel.textContent = step1Text;
-                    } else if (ratio < 0.8) {
+                    } else if (ratio < 0.72) {
                         stepLabel.textContent = step2Text;
                     } else {
                         stepLabel.textContent = step3Text;
@@ -538,7 +540,7 @@
                     if (ratio < 1) {
                         requestAnimationFrame(frame);
                     } else {
-                        finishAnimation();
+                        setTimeout(finishAnimation, 350);
                     }
                 }
 
