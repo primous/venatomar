@@ -2,10 +2,10 @@
     <x-slot name="title">{{ __('portal.support_title') }}</x-slot>
     <x-slot name="pageHeading">{{ __('portal.support_title') }}</x-slot>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 mb-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
 
         <!-- Form Column (8 cols) -->
-        <div class="lg:col-span-8 bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+        <div class="lg:col-span-8 bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
             <div class="mb-4 border-b border-slate-100 pb-3.5">
                 <h2 class="text-base sm:text-lg font-bold text-[#0B1F3A]">{{ __('portal.new_message_title') }}</h2>
                 <p class="text-xs text-slate-500 mt-0.5">{{ __('portal.new_message_desc') }}</p>
@@ -77,7 +77,7 @@
 
         <!-- Clean Advisor Contact Card (4 cols) -->
         <div class="lg:col-span-4">
-            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+            <div class="bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
                 <div class="mb-3">
                     <div class="text-[10px] uppercase font-bold text-[#F26B1D] tracking-wider">{{ __('portal.customer_service_dept') }}</div>
                     <div class="text-sm sm:text-base font-extrabold text-[#0B1F3A] mt-0.5">{{ __('portal.management_firm') }}</div>
@@ -100,7 +100,7 @@
     </div>
 
     <!-- Ticket History List -->
-    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+    <div class="bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
         <h3 class="text-base sm:text-lg font-bold text-[#0B1F3A] mb-4">
             {{ __('portal.support_history') }}
         </h3>

@@ -4,7 +4,7 @@
 
     <!-- Active Loan & Amortization Schedule First (if active) -->
     @if($activeLoan)
-        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)] mb-6">
+        <div class="bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)] mb-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 mb-4 gap-3">
                 <div>
                     <span class="text-[11px] font-bold text-[#B23F08] bg-[#FFF1E8] px-3 py-1 rounded-full uppercase tracking-wide">
@@ -83,10 +83,10 @@
     @endif
 
     <!-- Savings Transfer & Express Financing Forms -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
         <!-- Panel 1: Internal Savings Transfer (Checking <-> Savings) -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+        <div class="lg:col-span-6 bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
             <div class="mb-4 border-b border-slate-100 pb-3.5">
                 <h2 class="text-base sm:text-lg font-bold text-[#0B1F3A]">{{ __('portal.internal_transfer_title') }}</h2>
                 <p class="text-xs text-slate-500 mt-0.5">{{ __('portal.internal_transfer_desc') }}</p>
@@ -131,7 +131,7 @@
         </div>
 
         <!-- Panel 2: Loan Request Form -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+        <div class="lg:col-span-6 bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
             <div class="mb-4 border-b border-slate-100 pb-3.5">
                 <h2 class="text-base sm:text-lg font-bold text-[#0B1F3A]">{{ __('portal.request_loan_title') }}</h2>
                 <p class="text-xs text-slate-500 mt-0.5">{{ __('portal.request_loan_desc') }}</p>

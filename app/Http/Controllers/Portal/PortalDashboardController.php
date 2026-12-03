@@ -37,11 +37,28 @@ class PortalDashboardController extends Controller
         $loan = $client->activeLoan();
         $pendingTx = $client->transactions()->where('status', 'pending')->latest('id')->first();
 
+        $completedQuery = $client->transactions()->where('status', 'completed');
+        $totalIn = (float) (clone $completedQuery)
+            ->whereIn('type', ['transfer_in', 'loan_payout', 'savings_withdrawal'])
+            ->sum('amount');
+        $totalOut = (float) (clone $completedQuery)
+            ->whereIn('type', ['transfer_out', 'fee', 'savings_deposit', 'loan_repayment'])
+            ->sum('amount');
+        $completedCount = (clone $completedQuery)->count();
+        $pendingCount = $client->transactions()->where('status', 'pending')->count();
+        $volume = $totalIn + $totalOut + (float) $client->balance;
+        $debitShare = $volume > 0 ? (int) min(100, max(8, round(($totalOut / $volume) * 100))) : 0;
+
         return view('portal.dashboard', [
             'client' => $client,
             'loan' => $loan,
             'transactions' => $transactions,
             'pendingTx' => $pendingTx,
+            'totalIn' => $totalIn,
+            'totalOut' => $totalOut,
+            'completedCount' => $completedCount,
+            'pendingCount' => $pendingCount,
+            'debitShare' => $debitShare,
             'search' => $search,
         ]);
     }

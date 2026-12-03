@@ -11,7 +11,7 @@
         @endphp
 
         @if($usesProgressBar)
-            <div class="mb-6 p-4 sm:p-6 bg-white rounded-2xl shadow-md relative overflow-hidden">
+            <div class="mb-5 p-5 sm:p-6 bg-white rounded-[24px] border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)] relative overflow-hidden">
                 <div class="space-y-4">
                     <div class="flex items-start gap-3">
                         <div class="size-10 sm:size-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
@@ -145,10 +145,10 @@
         @endif
     @endif
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 mb-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
 
         <!-- Left / Main Form (8 cols on desktop, full width on mobile) -->
-        <div class="lg:col-span-8 bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+        <div class="lg:col-span-8 bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
             <div class="flex items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
                 <div class="min-w-0">
                     <h2 class="text-base sm:text-lg font-bold text-[#0B1F3A]">{{ __('portal.initiate_transfer') }}</h2>
@@ -241,8 +241,8 @@
         </div>
 
         <!-- Right Side: Security Standards (Desktop Only to avoid mobile clutter) -->
-        <div class="hidden lg:block lg:col-span-4 space-y-4">
-            <div class="bg-white rounded-2xl p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+        <div class="hidden lg:block lg:col-span-4 space-y-5">
+            <div class="bg-white rounded-[24px] p-6 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-3 flex items-center gap-2">
                     <svg class="size-4 text-[#F26B1D]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                     <span>{{ __('portal.security_standards') }}</span>
@@ -263,7 +263,7 @@
     </div>
 
     <!-- Section: Historique des Opérations (Clean Card Rows on Mobile + Table on Desktop) -->
-    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+    <div class="bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <h2 class="text-base sm:text-lg font-bold text-[#0B1F3A]">{{ __('portal.recent_transactions') }}</h2>
 

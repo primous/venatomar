@@ -3,7 +3,7 @@
     <x-slot name="pageHeading">{{ __('portal.profile_title') }}</x-slot>
 
     <!-- Compact Identity Card + Mobile Quick Shortcuts -->
-    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)] mb-5">
+    <div class="bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)] mb-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
@@ -48,10 +48,10 @@
     </div>
 
     <!-- Personal Coordinates & Password Change Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
         <!-- Left: Personal Coordinates (6 cols) -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+        <div class="lg:col-span-6 bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
             <h3 class="text-base sm:text-lg font-bold text-[#0B1F3A] mb-1">
                 {{ __('portal.contact_info_title') }}
             </h3>
@@ -98,7 +98,7 @@
         </div>
 
         <!-- Right: Password Update Form (6 cols) -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+        <div class="lg:col-span-6 bg-white rounded-[24px] p-5 sm:p-7 border border-[#E3E8EF] shadow-[0_1px_2px_rgba(11,31,58,0.06),0_8px_24px_rgba(11,31,58,0.06)]">
             <h3 class="text-base sm:text-lg font-bold text-[#0B1F3A] mb-1">
                 {{ __('portal.change_password_title') }}
             </h3>
