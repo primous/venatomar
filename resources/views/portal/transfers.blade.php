@@ -145,17 +145,17 @@
         @endif
     @endif
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 mb-6">
 
-        <!-- Left / Main Form (7 cols) -->
-        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
-            <div class="flex items-center justify-between mb-5 border-b border-slate-100 pb-4">
-                <div>
+        <!-- Left / Main Form (8 cols on desktop, full width on mobile) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+            <div class="flex items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+                <div class="min-w-0">
                     <h2 class="text-base sm:text-lg font-bold text-[#0B1F3A]">{{ __('portal.initiate_transfer') }}</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">{{ __('portal.partner_banks') }} {{ $client->country }}</p>
+                    <p class="text-xs text-slate-500 mt-0.5 truncate">{{ __('portal.partner_banks') }} {{ $client->country }}</p>
                 </div>
-                <div class="text-right">
-                    <span class="text-xs text-[#5B6B82] uppercase font-semibold">{{ __('portal.available_balance') }}</span>
+                <div class="text-right shrink-0">
+                    <span class="text-[11px] text-[#5B6B82] uppercase font-semibold">{{ __('portal.available_balance') }}</span>
                     <div class="text-base sm:text-lg font-extrabold text-[#F26B1D] font-display">{{ $client->formattedBalance() }}</div>
                 </div>
             </div>
@@ -240,18 +240,14 @@
             </form>
         </div>
 
-        <!-- Right Side: Security Standards (5 cols) -->
-        <div class="lg:col-span-5 space-y-4">
+        <!-- Right Side: Security Standards (Desktop Only to avoid mobile clutter) -->
+        <div class="hidden lg:block lg:col-span-4 space-y-4">
             <div class="bg-white rounded-2xl p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-3 flex items-center gap-2">
                     <svg class="size-4 text-[#F26B1D]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                     <span>{{ __('portal.security_standards') }}</span>
                 </h3>
                 <ul class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
-                    <li class="flex items-start gap-2">
-                        <span class="text-[#F26B1D] font-bold">✓</span>
-                        <span>{{ __('portal.sec_double_factor') }}</span>
-                    </li>
                     <li class="flex items-start gap-2">
                         <span class="text-[#F26B1D] font-bold">✓</span>
                         <span>{{ __('portal.sec_network', ['country' => $client->country]) }}</span>
@@ -262,45 +258,76 @@
                     </li>
                 </ul>
             </div>
-
-            <div class="bg-[#FFF1E8] rounded-2xl p-4 text-xs text-[#B23F08]">
-                <strong class="font-bold">Venatomar Security :</strong> {{ __('portal.sec_advisor_note') }}
-            </div>
         </div>
 
     </div>
 
-    <!-- Section: Historique des Opérations (Envois, Reçus, Annulés) -->
-    <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+    <!-- Section: Historique des Opérations (Clean Card Rows on Mobile + Table on Desktop) -->
+    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_2px_16px_rgba(11,31,58,0.06)]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <h2 class="text-base sm:text-lg font-bold text-[#0B1F3A]">{{ __('portal.recent_transactions') }}</h2>
 
             <!-- Filter Tabs -->
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-semibold">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-semibold pb-0.5">
                 <a href="{{ route('portal.transfers', ['locale' => app()->getLocale(), 'tab' => 'all']) }}"
-                    class="px-3 py-1.5 rounded-lg transition {{ $tab === 'all' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+                    class="px-3 py-1.5 rounded-full whitespace-nowrap transition {{ $tab === 'all' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                     {{ __('portal.tab_all') }}
                 </a>
                 <a href="{{ route('portal.transfers', ['locale' => app()->getLocale(), 'tab' => 'sent']) }}"
-                    class="px-3 py-1.5 rounded-lg transition {{ $tab === 'sent' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+                    class="px-3 py-1.5 rounded-full whitespace-nowrap transition {{ $tab === 'sent' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                     {{ __('portal.tab_sent') }}
                 </a>
                 <a href="{{ route('portal.transfers', ['locale' => app()->getLocale(), 'tab' => 'received']) }}"
-                    class="px-3 py-1.5 rounded-lg transition {{ $tab === 'received' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+                    class="px-3 py-1.5 rounded-full whitespace-nowrap transition {{ $tab === 'received' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                     {{ __('portal.tab_received') }}
                 </a>
                 <a href="{{ route('portal.transfers', ['locale' => app()->getLocale(), 'tab' => 'pending']) }}"
-                    class="px-3 py-1.5 rounded-lg transition {{ $tab === 'pending' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+                    class="px-3 py-1.5 rounded-full whitespace-nowrap transition {{ $tab === 'pending' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                     {{ __('portal.tab_pending') }}
                 </a>
                 <a href="{{ route('portal.transfers', ['locale' => app()->getLocale(), 'tab' => 'cancelled']) }}"
-                    class="px-3 py-1.5 rounded-lg transition {{ $tab === 'cancelled' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+                    class="px-3 py-1.5 rounded-full whitespace-nowrap transition {{ $tab === 'cancelled' ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                     {{ __('portal.tab_cancelled') }}
                 </a>
             </div>
         </div>
 
-        <div class="overflow-x-auto no-scrollbar border border-slate-100 rounded-xl">
+        <!-- Mobile Card List (< md) -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse($transactions as $tx)
+                @php
+                    $isDebit = in_array($tx->type, ['transfer_out', 'fee', 'savings_deposit', 'loan_repayment'], true);
+                @endphp
+                <div class="py-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="size-9 rounded-full flex items-center justify-center shrink-0 {{ $isDebit ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-600' }}">
+                            @if($isDebit)
+                                <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H9m8 0v8"/></svg>
+                            @else
+                                <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 7L7 17m0 0h8m-8 0V9"/></svg>
+                            @endif
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-[#0B1F3A] truncate">{{ $tx->target_bank_name ?: __('portal.internal_operation') }}</div>
+                            <div class="text-[11px] text-slate-400 truncate">{{ $tx->created_at->format('d/m/Y · H:i') }}</div>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="text-xs font-extrabold font-display {{ $isDebit ? 'text-rose-600' : 'text-emerald-600' }}">{{ $tx->formattedAmount() }}</div>
+                        @if($tx->isPending())
+                            <span class="inline-block mt-0.5 text-[10px] font-bold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full">{{ __('portal.tab_pending') }}</span>
+                        @elseif($tx->isCancelled())
+                            <span class="inline-block mt-0.5 text-[10px] font-bold text-rose-700 bg-rose-100/80 px-2 py-0.5 rounded-full">{{ __('portal.tab_cancelled') }}</span>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <div class="py-8 text-center text-xs text-slate-400">{{ __('portal.no_transactions') }}</div>
+            @endforelse
+        </div>
+
+        <!-- Desktop Table (>= md) -->
+        <div class="hidden md:block overflow-x-auto no-scrollbar border border-slate-100 rounded-xl">
             <table class="w-full text-left text-xs">
                 <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-100">
                     <tr>
@@ -313,6 +340,9 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($transactions as $tx)
+                        @php
+                            $isDebit = in_array($tx->type, ['transfer_out', 'fee', 'savings_deposit', 'loan_repayment'], true);
+                        @endphp
                         <tr class="hover:bg-slate-50/70 transition">
                             <td class="p-3.5 text-slate-500 font-medium whitespace-nowrap">{{ $tx->created_at->format('d/m/Y H:i') }}</td>
                             <td class="p-3.5 font-mono font-bold text-slate-700 whitespace-nowrap">{{ $tx->reference }}</td>
@@ -326,10 +356,10 @@
                                 @elseif($tx->isCancelled())
                                     <span class="text-[10px] font-bold text-rose-700 bg-rose-100/80 px-2.5 py-0.5 rounded-full">{{ __('portal.tab_cancelled') }}</span>
                                 @else
-                                    <span class="text-[10px] font-bold text-[#B23F08] bg-[#FFF1E8] px-2.5 py-0.5 rounded-full">{{ __('portal.status_paid') }}</span>
+                                    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">{{ __('portal.status_paid') }}</span>
                                 @endif
                             </td>
-                            <td class="p-3.5 text-right whitespace-nowrap font-extrabold font-display {{ in_array($tx->type, ['transfer_out', 'fee']) ? 'text-[#0B1F3A]' : 'text-[#F26B1D]' }}">
+                            <td class="p-3.5 text-right whitespace-nowrap font-extrabold font-display {{ $isDebit ? 'text-rose-600' : 'text-emerald-600' }}">
                                 {{ $tx->formattedAmount() }}
                             </td>
                         </tr>
