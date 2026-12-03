@@ -434,15 +434,15 @@
                             </div>
                         @endif
 
-                        <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-1">
+                        <div class="flex flex-col sm:flex-row-reverse sm:items-center sm:justify-start gap-3 pt-1">
                             @if(! $isPass)
                                 <a href="{{ route('portal.support', ['locale' => app()->getLocale()]) }}"
-                                   class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0B1F3A] font-bold text-xs sm:text-sm text-center transition">
+                                   class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm text-center shadow-sm transition">
                                     {{ __('portal.write_advisor') }}
                                 </a>
                             @endif
                             <button type="button" id="wp-close-btn"
-                                    class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white shadow-sm transition {{ $isPass ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700' }}">
+                                    class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition {{ $isPass ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-[#0B1F3A]' }}">
                                 {{ __('portal.btn_close_modal') }}
                             </button>
                         </div>
