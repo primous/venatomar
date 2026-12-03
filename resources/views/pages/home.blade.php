@@ -10,13 +10,15 @@
     // Proof lines next to the average: real figures only, placeholders are skipped.
     $highlights = array_values(array_filter((array) config('venatomar.reviews.highlights'), fn ($h) => is_string($h) && $h !== '' && ! str_starts_with($h, '[')));
 
+    $channelCfg = PF::channelConfig();
+    $applyRouteName = $channelCfg['apply_route'];
     $c = $country->calculator();
     $calc = [
         'amount' => $c['amount'], 'term' => $c['term'],
         'aMin' => $c['amount_min'], 'aMax' => $c['amount_max'], 'tMin' => $c['term_min'], 'tMax' => $c['term_max'],
         'locale' => str_replace('_', '-', $country->numberLocale), 'currency' => $country->currency,
         'months' => __('form.months_short'), 'cta' => __('home.calc.cta', ['amount' => '__AMOUNT__']),
-        'url' => route('apply'),
+        'url' => route($applyRouteName),
     ];
     $pct = fn ($v, $min, $max) => round(($v - $min) / max(1, $max - $min) * 100, 2);
     // Built here: Blade would compile a literal "@ context" key as a directive.
@@ -84,7 +86,7 @@
                             min="{{ $c['term_min'] }}" max="{{ $c['term_max'] }}" step="1" value="{{ $c['term'] }}" :aria-valuetext="term + ' ' + months">
                         <div class="mt-2 flex justify-between text-xs text-ink-500"><span>{{ $c['term_min'] }} {{ $calc['months'] }}</span><span>{{ $c['term_max'] }} {{ $calc['months'] }}</span></div>
 
-                        <x-button size="lg" block class="mt-6" :href="route('apply', ['amount' => $c['amount'], 'term' => $c['term']])" x-bind:href="href()">
+                        <x-button size="lg" block class="mt-6" :href="route($applyRouteName, ['amount' => $c['amount'], 'term' => $c['term']])" x-bind:href="href()">
                             <span x-text="cta()">{{ __('home.calc.cta', ['amount' => PF::money($c['amount'], $country)]) }}</span>
                         </x-button>
                     </div>
@@ -105,7 +107,7 @@
                 ['title' => __('home.how.s3.title'), 'text' => __('home.how.s3.text')],
             ]" />
             <div class="mt-6 text-center">
-                <x-button :href="route('apply')" class="w-full sm:w-auto">{{ __('nav.apply') }}</x-button>
+                <x-button :href="route($applyRouteName)" class="w-full sm:w-auto">{{ __('nav.apply') }}</x-button>
             </div>
         </div>
     </section>
@@ -155,12 +157,12 @@
                 <x-benefit-card icon="send" :title="__('home.benefits.b3.title')" :delay="120">{{ __('home.benefits.b3.text') }}</x-benefit-card>
             </div>
             <div class="mt-6 text-center">
-                <x-button :href="route('apply')" class="w-full sm:w-auto">{{ __('nav.apply') }}</x-button>
+                <x-button :href="route($applyRouteName)" class="w-full sm:w-auto">{{ __('nav.apply') }}</x-button>
             </div>
         </div>
     </section>
 
-    <x-cta-banner :title="__('home.cta.title')" :text="__('home.cta.text')" :cta="__('home.hero.cta')" :href="route('apply')" />
+    <x-cta-banner :title="__('home.cta.title')" :text="__('home.cta.text')" :cta="__('home.hero.cta')" :href="route($applyRouteName)" />
 
     @if ($country->example())
         <section class="border-b border-line bg-surface-2 py-8 md:py-10" aria-labelledby="legal-disclosure-title">

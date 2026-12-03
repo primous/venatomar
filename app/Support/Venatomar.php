@@ -141,4 +141,81 @@ class Venatomar
 
         return '•••• '.mb_substr($clean, -$visible);
     }
+
+    /** Single source of truth for the active admin channel across navigation and forms. */
+    public static function channelFromRequest(?\Illuminate\Http\Request $request = null): ?string
+    {
+        $req = $request ?? request();
+        if (! $req) {
+            return null;
+        }
+
+        $queryChannel = $req->query('channel');
+        if (is_string($queryChannel) && in_array($queryChannel, ['info', 'contact', 'ayuda'], true)) {
+            return $queryChannel;
+        }
+
+        if ($req->routeIs('solicitar.emprestimo*')) {
+            return 'ayuda';
+        }
+        if ($req->routeIs('solicitar*') && ! $req->routeIs('solicitar.account*', 'solicitar.portal')) {
+            return 'contact';
+        }
+
+        return null;
+    }
+
+    public static function currentChannel(?\Illuminate\Http\Request $request = null): string
+    {
+        $req = $request ?? request();
+
+        if ($explicit = self::channelFromRequest($req)) {
+            return $explicit;
+        }
+
+        $sessionChannel = ($req && $req->hasSession())
+            ? $req->session()->get('admin_channel')
+            : (app()->bound('session') ? session('admin_channel') : null);
+
+        if (is_string($sessionChannel) && in_array($sessionChannel, ['info', 'contact', 'ayuda'], true)) {
+            return $sessionChannel;
+        }
+
+        return 'info';
+    }
+
+    /**
+     * @return array{channel:string,admin_email:string,apply_route:string,thanks_route:string,account_route:string,login_route:string}
+     */
+    public static function channelConfig(?string $channel = null): array
+    {
+        $resolved = $channel ?? self::currentChannel();
+
+        return match ($resolved) {
+            'ayuda' => [
+                'channel' => 'ayuda',
+                'admin_email' => 'ayuda@venatomar.com',
+                'apply_route' => 'solicitar.emprestimo',
+                'thanks_route' => 'solicitar.emprestimo.thanks',
+                'account_route' => 'solicitar.account',
+                'login_route' => 'solicitar.account.client.login',
+            ],
+            'contact' => [
+                'channel' => 'contact',
+                'admin_email' => 'contact@venatomar.com',
+                'apply_route' => 'solicitar',
+                'thanks_route' => 'solicitar.thanks',
+                'account_route' => 'solicitar.account',
+                'login_route' => 'solicitar.account.client.login',
+            ],
+            default => [
+                'channel' => 'info',
+                'admin_email' => self::legal('contact_email') ?: 'info@venatomar.com',
+                'apply_route' => 'apply',
+                'thanks_route' => 'apply.thanks',
+                'account_route' => 'account',
+                'login_route' => 'account.client.login',
+            ],
+        };
+    }
 }

@@ -504,4 +504,45 @@ class AyudaEmprestimoAdminTest extends TestCase
         $this->get('/emprestimo')->assertRedirect('/es/emprestimo');
         $this->get('/sv/solicitar-emprestimo')->assertOk()->assertSee('ayuda@venatomar.com');
     }
+
+    public function test_visitor_navigating_to_home_preserves_ayuda_and_contact_admin_channels(): void
+    {
+        // 1. Fresh visitor defaults to info channel on Home
+        $freshHome = $this->get('/es');
+        $freshHome->assertOk();
+        $freshHome->assertSee(route('apply'), false);
+        $freshHome->assertSee('info@venatomar.com');
+
+        // 2. Ayuda visitor opens /es/solicitar-emprestimo then explores Home (/es)
+        $this->get('/es/solicitar-emprestimo')->assertOk();
+        $this->assertSame('ayuda', session('admin_channel'));
+
+        $ayudaHome = $this->get('/es');
+        $ayudaHome->assertOk();
+        $ayudaHome->assertSee(route('solicitar.emprestimo'), false);
+        $ayudaHome->assertSee('ayuda@venatomar.com');
+        $ayudaHome->assertDontSee('href="'.route('apply').'"', false);
+
+        // Direct HTTP /es/apply-loan or Livewire ApplyLoan mount without props preserves session channel
+        $this->get('/es/apply-loan')->assertOk()->assertSee('solicitar.emprestimo.thanks');
+
+        Livewire::test(ApplyLoan::class, ['locale' => 'es'])
+            ->assertSet('channel', 'ayuda')
+            ->assertSet('admin_email', 'ayuda@venatomar.com')
+            ->assertSet('thanks_route', 'solicitar.emprestimo.thanks');
+
+        // 3. Switching to Contact via ?channel=contact or /es/solicitar persists Contact across Home
+        $this->get('/es/solicitar')->assertOk();
+        $this->assertSame('contact', session('admin_channel'));
+
+        $contactHome = $this->get('/es');
+        $contactHome->assertOk();
+        $contactHome->assertSee(route('solicitar'), false);
+        $contactHome->assertSee('contact@venatomar.com');
+        $contactHome->assertDontSee('href="'.route('apply').'"', false);
+
+        // 4. Query parameter directly on Home works too
+        $this->get('/es?channel=ayuda')->assertOk()->assertSee(route('solicitar.emprestimo'), false);
+        $this->assertSame('ayuda', session('admin_channel'));
+    }
 }

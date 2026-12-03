@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Support\Consent;
+use App\Support\Venatomar;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -36,6 +37,13 @@ class CaptureUtm
             $stored = json_decode((string) $request->cookie('pf_utm'), true);
             if (is_array($stored)) {
                 $request->session()->put('utm', array_intersect_key($stored, array_flip(self::KEYS)));
+            }
+        }
+
+        if ($request->hasSession()) {
+            $explicitChannel = Venatomar::channelFromRequest($request);
+            if ($explicitChannel !== null) {
+                $request->session()->put('admin_channel', $explicitChannel);
             }
         }
 

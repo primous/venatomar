@@ -113,19 +113,10 @@ class ApplyLoan extends Component
     public function mount(?string $locale = null, ?string $channel = null, ?string $adminEmail = null, ?string $thanksRoute = null): void
     {
         $this->locale = $locale ?? app()->getLocale();
-        if ($channel) {
-            $this->channel = $channel;
-        }
-        if ($adminEmail) {
-            $this->admin_email = $adminEmail;
-        } elseif ($this->channel === 'contact') {
-            $this->admin_email = 'contact@venatomar.com';
-        } elseif ($this->channel === 'ayuda') {
-            $this->admin_email = 'ayuda@venatomar.com';
-        }
-        if ($thanksRoute) {
-            $this->thanks_route = $thanksRoute;
-        }
+        $resolvedCfg = Venatomar::channelConfig($channel);
+        $this->channel = $resolvedCfg['channel'];
+        $this->admin_email = $adminEmail ?: $resolvedCfg['admin_email'];
+        $this->thanks_route = $thanksRoute ?: $resolvedCfg['thanks_route'];
         $this->startedAt = now()->getTimestamp();
         $country = $this->country();
         if (! array_key_exists($this->payout_method, $this->payoutOptions())) {

@@ -1,10 +1,9 @@
 @props(['alternates' => []])
 @php
     $locale = app()->getLocale();
-    $applyRoute = request()->routeIs('solicitar.emprestimo*')
-        ? route('solicitar.emprestimo')
-        : (request()->routeIs('solicitar*') ? route('solicitar') : route('apply'));
-    $accountRoute = request()->routeIs('solicitar*') ? route('solicitar.account') : route('account');
+    $channelCfg = \App\Support\Venatomar::channelConfig();
+    $applyRoute = route($channelCfg['apply_route']);
+    $accountRoute = route($channelCfg['account_route']);
 @endphp
 <header x-data="stickyHeader" :class="scrolled ? 'border-line' : 'border-transparent'"
     class="sticky top-0 z-40 h-16 rounded-b-2xl border-b border-transparent bg-white/95 shadow-[0_2px_12px_rgb(11_31_58/.05)] backdrop-blur supports-[backdrop-filter]:bg-white/85 transition-colors">

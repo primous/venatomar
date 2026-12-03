@@ -1,7 +1,5 @@
 @php
-    $actionRoute = request()->routeIs('solicitar*')
-        ? route('solicitar.account.client.login', ['locale' => app()->getLocale()])
-        : route('account.client.login', ['locale' => app()->getLocale()]);
+    $actionRoute = route(\App\Support\Venatomar::channelConfig()['login_route'], ['locale' => app()->getLocale()]);
 @endphp
 <x-layouts::app :title="trans('account.login_title') . ' · ' . config('venatomar.brand')" noindex>
     <section class="py-12 md:py-20 bg-[#F5F7FA] min-h-[calc(100vh-4rem)] flex items-center justify-center">
