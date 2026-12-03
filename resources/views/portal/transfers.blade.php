@@ -11,7 +11,7 @@
         @endphp
 
         @if($usesProgressBar)
-            <div class="mb-6 p-4 sm:p-6 bg-white rounded-2xl shadow-md border-l-4 border-rose-600 relative overflow-hidden">
+            <div class="mb-6 p-4 sm:p-6 bg-white rounded-2xl shadow-md relative overflow-hidden">
                 <div class="space-y-4">
                     <div class="flex items-start gap-3">
                         <div class="size-10 sm:size-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
