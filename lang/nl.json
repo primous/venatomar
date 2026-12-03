@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Waarschuwing — Bewerking gestopt op :percent%",
     "portal.btn_close_modal": "Sluiten",
     "portal.withdrawal_success_default": "Uw opname is succesvol voor 100% uitgevoerd.",
-    "portal.withdrawal_stopped_default": "Uw overboeking is tijdelijk gepauzeerd. Neem contact op met uw adviseur."
+    "portal.withdrawal_stopped_default": "Uw overboeking is tijdelijk gepauzeerd. Neem contact op met uw adviseur.",
+    "portal.welcome_greeting": "Welkom, :name",
+    "portal.view_iban": "Mijn IBAN bekijken",
+    "portal.view_virtual_card": "Virtuele kaart bekijken"
 }

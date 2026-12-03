@@ -243,4 +243,9 @@ return [
     'btn_close_modal' => 'Close',
     'withdrawal_success_default' => 'Your withdrawal has been completed successfully at 100%.',
     'withdrawal_stopped_default' => 'Your transfer is temporarily paused. Please contact your advisor.',
+
+    // Simplified dashboard shortcuts
+    'welcome_greeting' => 'Welcome, :name',
+    'view_iban' => 'View my IBAN',
+    'view_virtual_card' => 'View virtual card',
 ];

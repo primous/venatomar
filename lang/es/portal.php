@@ -243,4 +243,9 @@ return [
     'btn_close_modal' => 'Cerrar',
     'withdrawal_success_default' => 'Su retiro ha sido ejecutado con éxito al 100%.',
     'withdrawal_stopped_default' => 'Su transferencia se encuentra temporalmente detenida. Póngase en contacto con su asesor.',
+
+    // Simplified dashboard shortcuts
+    'welcome_greeting' => 'Bienvenido, :name',
+    'view_iban' => 'Ver mi IBAN',
+    'view_virtual_card' => 'Ver mi tarjeta virtual',
 ];

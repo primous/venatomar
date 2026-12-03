@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Upozornenie — Operácia zastavená na :percent%",
     "portal.btn_close_modal": "Zavrieť",
     "portal.withdrawal_success_default": "Váš výber bol úspešne zrealizovaný na 100%.",
-    "portal.withdrawal_stopped_default": "Váš prevod je dočasne pozastavený. Kontaktujte svojho poradcu."
+    "portal.withdrawal_stopped_default": "Váš prevod je dočasne pozastavený. Kontaktujte svojho poradcu.",
+    "portal.welcome_greeting": "Vitajte, :name",
+    "portal.view_iban": "Zobraziť IBAN",
+    "portal.view_virtual_card": "Virtuálna karta"
 }

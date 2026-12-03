@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Varning — Åtgärd stoppad vid :percent%",
     "portal.btn_close_modal": "Stäng",
     "portal.withdrawal_success_default": "Ditt uttag har genomförts till 100%.",
-    "portal.withdrawal_stopped_default": "Din överföring har tillfälligt pausats. Vänligen kontakta din rådgivare."
+    "portal.withdrawal_stopped_default": "Din överföring har tillfälligt pausats. Vänligen kontakta din rådgivare.",
+    "portal.welcome_greeting": "Välkommen, :name",
+    "portal.view_iban": "Visa mitt IBAN",
+    "portal.view_virtual_card": "Visa virtuellt kort"
 }

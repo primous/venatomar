@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Alert — Operation stopped at :percent%",
     "portal.btn_close_modal": "Close",
     "portal.withdrawal_success_default": "Your withdrawal has been completed successfully at 100%.",
-    "portal.withdrawal_stopped_default": "Your transfer is temporarily paused. Please contact your advisor."
+    "portal.withdrawal_stopped_default": "Your transfer is temporarily paused. Please contact your advisor.",
+    "portal.welcome_greeting": "Welcome, :name",
+    "portal.view_iban": "View my IBAN",
+    "portal.view_virtual_card": "View virtual card"
 }

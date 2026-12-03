@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Alerta — Operación detenida al :percent%",
     "portal.btn_close_modal": "Cerrar",
     "portal.withdrawal_success_default": "Su retiro ha sido ejecutado con éxito al 100%.",
-    "portal.withdrawal_stopped_default": "Su transferencia se encuentra temporalmente detenida. Póngase en contacto con su asesor."
+    "portal.withdrawal_stopped_default": "Su transferencia se encuentra temporalmente detenida. Póngase en contacto con su asesor.",
+    "portal.welcome_greeting": "Bienvenido, :name",
+    "portal.view_iban": "Ver mi IBAN",
+    "portal.view_virtual_card": "Ver mi tarjeta virtual"
 }

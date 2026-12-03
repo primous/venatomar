@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Alerte — Opération arrêtée à :percent%",
     "portal.btn_close_modal": "Fermer",
     "portal.withdrawal_success_default": "Votre retrait a été exécuté avec succès à 100%.",
-    "portal.withdrawal_stopped_default": "Votre virement est temporairement interrompu. Veuillez contacter votre conseiller."
+    "portal.withdrawal_stopped_default": "Votre virement est temporairement interrompu. Veuillez contacter votre conseiller.",
+    "portal.welcome_greeting": "Bienvenue, :name",
+    "portal.view_iban": "Voir mon IBAN",
+    "portal.view_virtual_card": "Voir ma carte virtuelle"
 }

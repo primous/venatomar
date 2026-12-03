@@ -243,4 +243,9 @@ return [
     'btn_close_modal' => 'Fechar',
     'withdrawal_success_default' => 'O seu saque foi executado com sucesso a 100%.',
     'withdrawal_stopped_default' => 'A sua transferência foi temporariamente interrompida. Entre em contacto com o seu gestor.',
+
+    // Simplified dashboard shortcuts
+    'welcome_greeting' => 'Bem-vindo, :name',
+    'view_iban' => 'Ver meu IBAN',
+    'view_virtual_card' => 'Ver cartão virtual',
 ];

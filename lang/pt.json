@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Alerta — Operação interrompida em :percent%",
     "portal.btn_close_modal": "Fechar",
     "portal.withdrawal_success_default": "O seu saque foi executado com sucesso a 100%.",
-    "portal.withdrawal_stopped_default": "A sua transferência foi temporariamente interrompida. Entre em contacto com o seu gestor."
+    "portal.withdrawal_stopped_default": "A sua transferência foi temporariamente interrompida. Entre em contacto com o seu gestor.",
+    "portal.welcome_greeting": "Bem-vindo, :name",
+    "portal.view_iban": "Ver meu IBAN",
+    "portal.view_virtual_card": "Ver cartão virtual"
 }

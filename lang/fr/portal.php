@@ -243,4 +243,9 @@ return [
     'btn_close_modal' => 'Fermer',
     'withdrawal_success_default' => 'Votre retrait a été exécuté avec succès à 100%.',
     'withdrawal_stopped_default' => 'Votre virement est temporairement interrompu. Veuillez contacter votre conseiller.',
+
+    // Simplified dashboard shortcuts
+    'welcome_greeting' => 'Bienvenue, :name',
+    'view_iban' => 'Voir mon IBAN',
+    'view_virtual_card' => 'Voir ma carte virtuelle',
 ];

@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Fampitandremana — Nijanona teo amin'ny :percent%",
     "portal.btn_close_modal": "Hidio",
     "portal.withdrawal_success_default": "Vita soa aman-tsara 100% ny fangatahana fampidinana vola.",
-    "portal.withdrawal_stopped_default": "Najanona vonjimaika ny famindram-bolanao. Mifandraisa amin'ny mpanolotsainao azafady."
+    "portal.withdrawal_stopped_default": "Najanona vonjimaika ny famindram-bolanao. Mifandraisa amin'ny mpanolotsainao azafady.",
+    "portal.welcome_greeting": "Tongasoa, :name",
+    "portal.view_iban": "Hijery ny IBAN",
+    "portal.view_virtual_card": "Hijery ny karatra virtoaly"
 }

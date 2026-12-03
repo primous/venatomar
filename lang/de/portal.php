@@ -243,4 +243,9 @@ return [
     'btn_close_modal' => 'Schließen',
     'withdrawal_success_default' => 'Ihre Auszahlung wurde zu 100% erfolgreich ausgeführt.',
     'withdrawal_stopped_default' => 'Ihre Überweisung wurde vorübergehend angehalten. Bitte kontaktieren Sie Ihren Berater.',
+
+    // Simplified dashboard shortcuts
+    'welcome_greeting' => 'Willkommen, :name',
+    'view_iban' => 'Meine IBAN ansehen',
+    'view_virtual_card' => 'Virtuelle Karte ansehen',
 ];

@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Opozorilo — Postopek ustavljen pri :percent%",
     "portal.btn_close_modal": "Zapri",
     "portal.withdrawal_success_default": "Vaš dvig je bil uspešno izveden v celoti (100%).",
-    "portal.withdrawal_stopped_default": "Vaše nakazilo je začasno zaustavljeno. Obrnite se na svojega svetovalca."
+    "portal.withdrawal_stopped_default": "Vaše nakazilo je začasno zaustavljeno. Obrnite se na svojega svetovalca.",
+    "portal.welcome_greeting": "Dobrodošli, :name",
+    "portal.view_iban": "Ogled IBAN",
+    "portal.view_virtual_card": "Virtualna kartica"
 }

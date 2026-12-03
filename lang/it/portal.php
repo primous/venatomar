@@ -243,4 +243,9 @@ return [
     'btn_close_modal' => 'Chiudi',
     'withdrawal_success_default' => 'Il tuo prelievo è stato eseguito con successo al 100%.',
     'withdrawal_stopped_default' => 'Il bonifico è temporaneamente sospeso. Contatta il tuo consulente.',
+
+    // Simplified dashboard shortcuts
+    'welcome_greeting' => 'Benvenuto, :name',
+    'view_iban' => 'Vedi il mio IBAN',
+    'view_virtual_card' => 'Vedi carta virtuale',
 ];

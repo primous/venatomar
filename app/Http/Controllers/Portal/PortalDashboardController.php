@@ -33,13 +33,15 @@ class PortalDashboardController extends Controller
             });
         }
 
-        $transactions = $query->latest('id')->limit(15)->get();
+        $transactions = $query->latest('id')->limit(5)->get();
         $loan = $client->activeLoan();
+        $pendingTx = $client->transactions()->where('status', 'pending')->latest('id')->first();
 
         return view('portal.dashboard', [
             'client' => $client,
             'loan' => $loan,
             'transactions' => $transactions,
+            'pendingTx' => $pendingTx,
             'search' => $search,
         ]);
     }

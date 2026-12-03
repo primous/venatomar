@@ -763,5 +763,8 @@
     "portal.modal_alert_title": "Προειδοποίηση — Η ενέργεια σταμάτησε στο :percent%",
     "portal.btn_close_modal": "Κλείσιμο",
     "portal.withdrawal_success_default": "Η ανάληψή σας ολοκληρώθηκε επιτυχώς κατά 100%.",
-    "portal.withdrawal_stopped_default": "Η μεταφορά σας έχει διακοπεί προσωρινά. Επικοινωνήστε με τον σύμβουλό σας."
+    "portal.withdrawal_stopped_default": "Η μεταφορά σας έχει διακοπεί προσωρινά. Επικοινωνήστε με τον σύμβουλό σας.",
+    "portal.welcome_greeting": "Καλώς ήρθατε, :name",
+    "portal.view_iban": "Προβολή IBAN",
+    "portal.view_virtual_card": "Εικονική κάρτα"
 }
