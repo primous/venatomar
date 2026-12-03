@@ -483,7 +483,7 @@
                     });
                 }
 
-                const duration = Math.max(4500, Math.min(12000, Math.abs(target - start) * 105 + 2200));
+                const duration = Math.max(12000, Math.min(45000, Math.abs(target - start) * 380 + 5000));
                 const t0 = performance.now();
 
                 function finishAnimation() {
@@ -520,10 +520,7 @@
                 function frame(now) {
                     const elapsed = now - t0;
                     const ratio = Math.min(1, elapsed / duration);
-                    const eased = ratio < 0.5
-                        ? 2 * ratio * ratio
-                        : 1 - Math.pow(-2 * ratio + 2, 2) / 2;
-                    const current = Math.round(start + (target - start) * eased);
+                    const current = Math.round(start + (target - start) * ratio);
 
                     bar.style.width = current + '%';
                     percentText.textContent = current + '%';
@@ -540,7 +537,7 @@
                     if (ratio < 1) {
                         requestAnimationFrame(frame);
                     } else {
-                        setTimeout(finishAnimation, 350);
+                        setTimeout(finishAnimation, 600);
                     }
                 }
 
