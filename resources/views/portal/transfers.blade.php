@@ -11,68 +11,68 @@
         @endphp
 
         @if($usesProgressBar)
-            <div class="mb-6 p-6 bg-white rounded-2xl shadow-md border-l-4 border-rose-600 relative overflow-hidden">
-                <div class="flex items-start gap-4">
-                    <div class="size-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                        <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-                        </svg>
+            <div class="mb-6 p-4 sm:p-6 bg-white rounded-2xl shadow-md border-l-4 border-rose-600 relative overflow-hidden">
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="size-10 sm:size-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                            <svg class="size-5 sm:size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <h3 class="text-sm sm:text-base font-extrabold text-[#0B1F3A] leading-snug break-words">
+                                    {{ __('portal.withdrawal_progress_title') }} (Réf: {{ $pendingTx->reference }})
+                                </h3>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1 rounded-full w-fit whitespace-nowrap shrink-0">
+                                    <span>{{ $currentPercent }}%</span>
+                                    <span>·</span>
+                                    <span>{{ __('portal.withdrawal_paused_badge') }}</span>
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex-1">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <h3 class="text-base font-extrabold text-[#0B1F3A]">
-                                {{ __('portal.withdrawal_progress_title') }} (Réf: {{ $pendingTx->reference }})
-                            </h3>
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1 rounded-full w-fit">
-                                <span>{{ $currentPercent }}%</span>
-                                <span>·</span>
-                                <span>{{ __('portal.withdrawal_paused_badge') }}</span>
-                            </span>
+
+                    <div class="text-xs text-slate-600 space-y-1.5 bg-slate-50 p-3.5 rounded-xl break-words">
+                        <div>{{ __('portal.amount_to_send') }} : <strong class="text-[#0B1F3A] font-bold text-sm">{{ $pendingTx->formattedAmount() }}</strong></div>
+                        <div>{{ __('portal.destination_bank') }} : <strong class="text-[#0B1F3A]">{{ $pendingTx->target_bank_name }}</strong></div>
+                        <div>{{ __('portal.beneficiary_name') }} : <strong>{{ $pendingTx->target_account_holder }}</strong> <span class="font-mono text-[11px] break-all">({{ $pendingTx->target_account_number }})</span></div>
+                    </div>
+
+                    <!-- Current Progress Bar State -->
+                    <div>
+                        <div class="flex items-center justify-between gap-3 text-xs font-bold mb-1.5">
+                            <span class="text-slate-600">{{ __('portal.withdrawal_progress_label') }}</span>
+                            <span class="text-rose-600 whitespace-nowrap shrink-0">{{ $currentPercent }}% / 100%</span>
                         </div>
-
-                        <div class="mt-3 text-xs text-slate-600 space-y-1 bg-slate-50 p-3.5 rounded-xl">
-                            <div>{{ __('portal.amount_to_send') }} : <strong class="text-[#0B1F3A] font-bold text-sm">{{ $pendingTx->formattedAmount() }}</strong></div>
-                            <div>{{ __('portal.destination_bank') }} : <strong class="text-[#0B1F3A]">{{ $pendingTx->target_bank_name }}</strong></div>
-                            <div>{{ __('portal.beneficiary_name') }} : <strong>{{ $pendingTx->target_account_holder }}</strong> ({{ $pendingTx->target_account_number }})</div>
+                        <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-rose-500 to-rose-600 rounded-full transition-all duration-500"
+                                 style="width: {{ max(4, min(100, $currentPercent)) }}%"></div>
                         </div>
+                    </div>
 
-                        <!-- Current Progress Bar State -->
-                        <div class="mt-4">
-                            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                                <span class="text-slate-600">{{ __('portal.withdrawal_progress_label') }}</span>
-                                <span class="text-rose-600">{{ $currentPercent }}% / 100%</span>
-                            </div>
-                            <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-rose-500 to-rose-600 rounded-full transition-all duration-500"
-                                     style="width: {{ max(4, min(100, $currentPercent)) }}%"></div>
-                            </div>
-                        </div>
+                    @if($currentStopMessage)
+                        <div class="p-3.5 sm:p-4 rounded-xl bg-rose-50 border border-rose-200 text-[13px] sm:text-sm text-rose-900 font-medium leading-relaxed break-words whitespace-pre-line">{{ $currentStopMessage }}</div>
+                    @endif
 
-                        @if($currentStopMessage)
-                            <div class="mt-3 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-medium leading-relaxed">
-                                {{ $currentStopMessage }}
-                            </div>
-                        @endif
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                        <form method="POST" action="{{ route('portal.transfers.resume', ['locale' => app()->getLocale(), 'transaction' => $pendingTx]) }}" class="w-full sm:w-auto">
+                            @csrf
+                            <button type="submit"
+                                class="w-full sm:w-auto px-6 py-3 sm:py-2.5 bg-gradient-to-r from-[#F26B1D] to-[#D04A0A] hover:from-[#E05B0D] hover:to-[#B93E07] text-white font-bold text-xs sm:text-sm rounded-xl transition shadow-sm flex items-center justify-center gap-2">
+                                <svg class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                <span>{{ __('portal.btn_resume_withdrawal') }}</span>
+                            </button>
+                        </form>
 
-                        <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <form method="POST" action="{{ route('portal.transfers.resume', ['locale' => app()->getLocale(), 'transaction' => $pendingTx]) }}">
-                                @csrf
-                                <button type="submit"
-                                    class="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-[#F26B1D] to-[#D04A0A] hover:from-[#E05B0D] hover:to-[#B93E07] text-white font-bold text-xs sm:text-sm rounded-xl transition shadow-sm flex items-center justify-center gap-2">
-                                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                                    </svg>
-                                    <span>{{ __('portal.btn_resume_withdrawal') }}</span>
-                                </button>
-                            </form>
-
-                            <form method="POST" action="{{ route('portal.transfers.cancel', ['locale' => app()->getLocale(), 'transaction' => $pendingTx]) }}" onsubmit="return confirm('{{ __('portal.confirm_cancellation') }}')">
-                                @csrf
-                                <button type="submit" class="text-xs text-rose-600 hover:text-rose-800 font-semibold underline">
-                                    {{ __('portal.btn_cancel_transfer') }}
-                                </button>
-                            </form>
-                        </div>
+                        <form method="POST" action="{{ route('portal.transfers.cancel', ['locale' => app()->getLocale(), 'transaction' => $pendingTx]) }}" onsubmit="return confirm('{{ __('portal.confirm_cancellation') }}')" class="text-center sm:text-right">
+                            @csrf
+                            <button type="submit" class="text-xs text-rose-600 hover:text-rose-800 font-semibold underline py-1">
+                                {{ __('portal.btn_cancel_transfer') }}
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -362,46 +362,46 @@
              data-start-percent="{{ $startPercent }}"
              data-target-percent="{{ $targetPercent }}"
              data-variant="{{ $progressData['variant'] ?? 'danger' }}"
-             class="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+             class="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
 
             <div id="withdrawal-modal-card"
-                 class="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden border-2 border-slate-200 transition-colors duration-300">
+                 class="w-full max-w-lg max-h-[92vh] overflow-y-auto my-auto bg-white rounded-2xl sm:rounded-3xl shadow-2xl border-2 border-slate-200 transition-colors duration-300">
 
                 <!-- Modal Header -->
-                <div id="wp-modal-header" class="px-6 py-5 bg-[#0B1F3A] text-white flex items-center justify-between gap-4 transition-colors duration-300">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div id="wp-header-icon" class="size-11 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
-                            <svg class="size-6 animate-spin" fill="none" viewBox="0 0 24 24">
+                <div id="wp-modal-header" class="px-4 py-4 sm:px-6 sm:py-5 bg-[#0B1F3A] text-white flex items-start sm:items-center justify-between gap-3 transition-colors duration-300">
+                    <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                        <div id="wp-header-icon" class="size-9 sm:size-11 rounded-xl sm:rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+                            <svg class="size-5 sm:size-6 animate-spin" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
                             </svg>
                         </div>
-                        <div class="min-w-0">
-                            <div id="wp-header-title" class="text-base sm:text-lg font-extrabold leading-tight truncate">
+                        <div class="min-w-0 flex-1">
+                            <div id="wp-header-title" class="text-sm sm:text-lg font-extrabold leading-snug break-words">
                                 {{ __('portal.modal_processing_title') }}
                             </div>
-                            <div class="text-xs text-white/80 font-mono truncate">
+                            <div class="text-[11px] sm:text-xs text-white/80 font-mono break-all mt-0.5">
                                 {{ $progressData['reference'] }} · {{ $progressData['amount_formatted'] }}
                             </div>
                         </div>
                     </div>
-                    <span id="wp-status-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-white/20 text-white whitespace-nowrap shrink-0">
+                    <span id="wp-status-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/20 text-white whitespace-nowrap shrink-0">
                         {{ $startPercent }}%
                     </span>
                 </div>
 
                 <!-- Modal Body -->
-                <div class="p-6 space-y-5">
-                    <div class="bg-slate-50 rounded-2xl p-4 text-xs text-slate-600 space-y-1">
+                <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
+                    <div class="bg-slate-50 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 text-xs text-slate-600 space-y-1.5 break-words">
                         <div>{{ __('portal.destination_bank') }} : <strong class="text-[#0B1F3A]">{{ $progressData['target_bank_name'] }}</strong></div>
                         <div>{{ __('portal.beneficiary_name') }} : <strong class="text-[#0B1F3A]">{{ $progressData['target_account_holder'] }}</strong></div>
                     </div>
 
                     <!-- Animated Progress Bar -->
                     <div>
-                        <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
-                            <span id="wp-step-label" class="text-[#0B1F3A]">{{ __('portal.progress_running_step_1') }}</span>
-                            <span id="wp-percent-text" class="font-display text-base font-extrabold text-[#F26B1D]">{{ $startPercent }}%</span>
+                        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-2">
+                            <span id="wp-step-label" class="text-[#0B1F3A] leading-snug">{{ __('portal.progress_running_step_1') }}</span>
+                            <span id="wp-percent-text" class="font-display text-sm sm:text-base font-extrabold text-[#F26B1D] whitespace-nowrap shrink-0">{{ $startPercent }}%</span>
                         </div>
                         <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden shadow-inner">
                             <div id="wp-progress-bar"
@@ -413,24 +413,24 @@
                     <!-- Auto Result Message Panel (revealed when bar stops at targetPercent) -->
                     <div id="wp-result-box" class="hidden space-y-4">
                         @if($isPass)
-                            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950">
-                                <div class="flex items-center gap-2 text-emerald-700 font-extrabold text-sm mb-2">
+                            <div class="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950">
+                                <div class="flex items-start gap-2 text-emerald-700 font-extrabold text-xs sm:text-sm mb-2">
                                     <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                                     </svg>
-                                    <span>{{ __('portal.modal_pass_title') }}</span>
+                                    <span class="leading-snug">{{ __('portal.modal_pass_title') }}</span>
                                 </div>
-                                <p class="text-sm font-medium leading-relaxed whitespace-pre-line">{{ $progressData['message'] }}</p>
+                                <p class="text-[13px] sm:text-sm font-medium leading-relaxed break-words whitespace-pre-line">{{ $progressData['message'] }}</p>
                             </div>
                         @else
-                            <div class="p-4 sm:p-5 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-950">
-                                <div class="flex items-center gap-2 text-rose-700 font-extrabold text-sm mb-2">
+                            <div class="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-950">
+                                <div class="flex items-start gap-2 text-rose-700 font-extrabold text-xs sm:text-sm mb-2">
                                     <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
                                     </svg>
-                                    <span>{{ __('portal.modal_alert_title', ['percent' => $targetPercent]) }}</span>
+                                    <span class="leading-snug">{{ __('portal.modal_alert_title', ['percent' => $targetPercent]) }}</span>
                                 </div>
-                                <p class="text-sm font-semibold leading-relaxed whitespace-pre-line">{{ $progressData['message'] }}</p>
+                                <p class="text-[13px] sm:text-sm font-semibold leading-relaxed break-words whitespace-pre-line">{{ $progressData['message'] }}</p>
                             </div>
                         @endif
 
