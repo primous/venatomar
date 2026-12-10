@@ -248,34 +248,18 @@ class InsuranceDocumentTest extends TestCase
 
     public function test_complementary_config_hides_unverified_or_placeholder_references(): void
     {
-        // Out-of-the-box default: complementary section is enabled for Venatomar while third-party stays off.
+        // Out-of-the-box default: complementary section stays disabled/hidden on PDFs.
         $default = InsurancePdf::complementaryData();
-        $this->assertTrue($default['enabled']);
+        $this->assertFalse($default['enabled']);
         $this->assertSame('unverified', $default['validation_status']);
         $this->assertFalse($default['third_party_verified']);
         $this->assertSame([], $default['third_party']);
 
-        // When no third-party insurer is shown, the third-party separation note stays hidden on client PDFs.
-        $docDefault = InsuranceDocument::create([
-            'document_type' => 'information',
-            'locale' => 'fr',
-            'country' => 'France',
-            'currency' => 'EUR',
-            'first_name' => 'Luc',
-            'last_name' => 'Bernard',
-            'phone' => '+33611223344',
-            'amount' => 5000,
-            'term_months' => 12,
-            'coverage_percent' => 100,
-            'guarantees' => ['death'],
-        ]);
-        $htmlNoThirdParty = view('pdf.partials.complementary-insurance', [
+        // Default rendered partial outputs nothing; when enabled without a third-party insurer, the disclaimer stays hidden.
+        $this->assertSame('', trim(view('pdf.partials.complementary-insurance', [
             't' => fn (string $k, array $r = []) => trans('insurance.'.$k, $r + ['brand' => 'Venatomar'], 'fr'),
             'complementary' => $default,
-        ])->render();
-        $this->assertStringContainsString('Entité émettrice (Venatomar)', $htmlNoThirdParty);
-        $this->assertStringNotContainsString('Mention de séparation', $htmlNoThirdParty);
-        $docDefault->delete();
+        ])->render()));
 
         config([
             'venatomar.insurance.complementary.enabled' => true,
@@ -290,6 +274,13 @@ class InsuranceDocumentTest extends TestCase
         $this->assertFalse($data['third_party_verified']);
         $this->assertSame([], $data['third_party']);
         $this->assertSame('Intermédiaire de crédit', $data['issuer']['role']);
+
+        $htmlNoThirdParty = view('pdf.partials.complementary-insurance', [
+            't' => fn (string $k, array $r = []) => trans('insurance.'.$k, $r + ['brand' => 'Venatomar'], 'fr'),
+            'complementary' => $data,
+        ])->render();
+        $this->assertStringContainsString('Entité émettrice (Venatomar)', $htmlNoThirdParty);
+        $this->assertStringNotContainsString('Mention de séparation', $htmlNoThirdParty);
 
         // Even when verified=true, bracketed "[...]" placeholders remain hidden individually.
         config([
