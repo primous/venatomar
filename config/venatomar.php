@@ -38,6 +38,33 @@ return [
         'hosting_provider' => 'Hostinger International Ltd.',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Credit Insurance PDF — centralized complementary configuration
+    |--------------------------------------------------------------------------
+    |
+    | Strictly separated from Venatomar's own legal identity ('legal').
+    | Values formatted as "[...]" are treated as absent by Venatomar::filled().
+    | Third-party insurer references remain disabled until 'verified' is true
+    | and real values are supplied via environment variables.
+    |
+    */
+    'insurance' => [
+        'complementary' => [
+            'enabled' => env('VENATOMAR_INSURANCE_COMPLEMENTARY_ENABLED', false),
+            'issuer_role' => env('VENATOMAR_INSURANCE_ISSUER_ROLE', ''),
+            'coverage_scope' => env('VENATOMAR_INSURANCE_COVERAGE_SCOPE', ''),
+            'disclaimer_enabled' => env('VENATOMAR_INSURANCE_DISCLAIMER_ENABLED', true),
+            'third_party' => [
+                'verified' => env('VENATOMAR_INSURANCE_THIRD_PARTY_VERIFIED', false),
+                'brand_name' => env('VENATOMAR_PARTNER_INSURER_BRAND', '[ASSUREUR_TIERS]'),
+                'legal_entity' => env('VENATOMAR_PARTNER_INSURER_ENTITY', '[ENTITE_ASSUREUR]'),
+                'registration_key' => env('VENATOMAR_PARTNER_INSURER_REG', '[CLE_REGLEMENTAIRE]'),
+                'collective_policy_number' => env('VENATOMAR_PARTNER_COLLECTIVE_POLICY', '[POLICE_COLLECTIVE]'),
+            ],
+        ],
+    ],
+
     // Bump when the privacy / cookie policy changes: stored with each consent.
     'consent_version' => '2026-11-15',
     'cookie_policy_version' => '2026-11-15',

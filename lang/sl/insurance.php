@@ -186,4 +186,18 @@ return array (
     'legal_notice_label' => 'Pravno obvestilo :',
     'register_note' => 'Vpisano v uradni register zavarovanj :brand.',
   ),
+  'complementary' => 
+  array (
+    'title' => 'Dopolnilne informacije o zavarovanju',
+    'issuer_heading' => 'Izdajatelj dokumenta (Venatomar)',
+    'issuer_identity' => 'Naziv / Register',
+    'issuer_role_label' => 'Vloga',
+    'coverage_scope_label' => 'Predmet',
+    'insurer_heading' => 'Dopolnilni podatki zavarovalnice',
+    'insurer_brand' => 'Zavarovalnica',
+    'insurer_entity' => 'Pravna oseba',
+    'insurer_reg' => 'Registracijski ključ',
+    'insurer_policy' => 'Skupinska polica',
+    'disclaimer' => 'Opozorilo o ločenosti: ta dokument izdaja izključno :brand; nobena zgoraj navedena zavarovalnica ni njegov izdajatelj ali podpisnik.',
+  ),
 );

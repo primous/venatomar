@@ -186,4 +186,18 @@ return array (
     'legal_notice_label' => 'Fanamarihana ara-dalàna :',
     'register_note' => 'Voasoratra ao amin\'ny rejisitra ofisialin\'ny fiantohana :brand.',
   ),
+  'complementary' => 
+  array (
+    'title' => 'Fampahalalana fanampiny momba ny fiantohana',
+    'issuer_heading' => 'Mpamoaka ny antontan-taratasy (Venatomar)',
+    'issuer_identity' => 'Anarana ara-dalàna / Rejisitra',
+    'issuer_role_label' => 'Andraikitra',
+    'coverage_scope_label' => 'Antony',
+    'insurer_heading' => 'Fanamarihana fanampiny momba ny mpiantoka',
+    'insurer_brand' => 'Mpiantoka',
+    'insurer_entity' => 'Orinasa ara-dalàna',
+    'insurer_reg' => 'Laharan’ny fisoratana anarana',
+    'insurer_policy' => 'Polisy iombonana',
+    'disclaimer' => 'Fanavahana mazava: ity antontan-taratasy ity dia avoakan’i :brand irery ihany ; tsy mpamoaka na mpanao sonia azy ny mpiantoka voatonona etsy ambony.',
+  ),
 );

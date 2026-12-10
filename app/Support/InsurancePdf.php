@@ -65,6 +65,7 @@ final class InsurancePdf
             'insurerName' => Venatomar::legal('insurer_name') ?: (Venatomar::legal('company_name') ?: 'Venatomar Servicios Financieros'),
             'insurerRegistration' => Venatomar::legal('insurer_registration') ?: ('CIF '.(Venatomar::legal('tax_id') ?: 'B67406025').' · Reg. '.(Venatomar::legal('credit_intermediary_number') ?: 'B12345678')),
             'collectivePolicyNumber' => Venatomar::legal('collective_policy_number') ?: 'VTM-2026-001',
+            'complementary' => self::complementaryData(),
             'authCode' => $doc->authCode(),
             'guaranteesList' => $guaranteesList,
             'parapheSvg' => OfficialDocumentAssets::parapheSvg(),
@@ -73,6 +74,40 @@ final class InsurancePdf
             'sealSvg' => OfficialDocumentAssets::stampAndSignatureSvg('DIRECTION DES ASSURANCES', 'VISA ASSURANCE'),
             'signatureSvg' => OfficialDocumentAssets::rightSignatureSvg(),
         ])->setPaper('a4')->output();
+    }
+
+    /**
+     * Resolve centralized complementary insurance metadata for PDFs.
+     * Unverified or placeholder ("[...]") third-party fields are automatically excluded.
+     */
+    public static function complementaryData(): array
+    {
+        $cfg = config('venatomar.insurance.complementary', []);
+        $enabled = filter_var($cfg['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN);
+
+        $tpCfg = $cfg['third_party'] ?? [];
+        $thirdPartyVerified = $enabled && filter_var($tpCfg['verified'] ?? false, FILTER_VALIDATE_BOOLEAN);
+
+        $thirdParty = $thirdPartyVerified ? array_filter([
+            'brand_name' => Venatomar::filled($tpCfg['brand_name'] ?? null),
+            'legal_entity' => Venatomar::filled($tpCfg['legal_entity'] ?? null),
+            'registration_key' => Venatomar::filled($tpCfg['registration_key'] ?? null),
+            'collective_policy_number' => Venatomar::filled($tpCfg['collective_policy_number'] ?? null),
+        ], fn ($v) => $v !== null) : [];
+
+        return [
+            'enabled' => $enabled,
+            'disclaimer_enabled' => filter_var($cfg['disclaimer_enabled'] ?? true, FILTER_VALIDATE_BOOLEAN),
+            'issuer' => [
+                'company_name' => Venatomar::filled(config('venatomar.legal.company_name')) ?? 'Venatomar',
+                'tax_id' => Venatomar::filled(config('venatomar.legal.tax_id')),
+                'intermediary_number' => Venatomar::filled(config('venatomar.legal.credit_intermediary_number')),
+                'role' => Venatomar::filled($cfg['issuer_role'] ?? null),
+                'coverage_scope' => Venatomar::filled($cfg['coverage_scope'] ?? null),
+            ],
+            'third_party_verified' => $thirdPartyVerified,
+            'third_party' => $thirdParty,
+        ];
     }
 
     public static function sealSvg(): string

@@ -135,12 +135,25 @@
         letter-spacing: 0.3px;
         margin-top: 1mm;
     }
+    @if (! empty($complementary['enabled']))
+        @page { margin: 6.5mm 14mm 6.5mm 14mm; }
+        body { font-size: 7.9pt; line-height: 1.32; }
+        .meta-table { margin-top: 1.2mm; margin-bottom: 1.8mm; }
+        .doc-title-block { margin: 1mm 0 1.8mm; }
+        .lead-communique { margin-bottom: 1.8mm; font-size: 8pt; }
+        .cert-section { margin-bottom: 1.6mm; }
+        .cert-section-title { font-size: 7.8pt; margin-bottom: 0.4mm; }
+        .cert-section-body { font-size: 7.7pt; line-height: 1.32; }
+        table.signatures-table { margin-top: 1.8mm; }
+        .sig-stamp-img { width: 42mm !important; height: 21mm !important; }
+        .sig-blank-box { height: 20mm !important; margin: 1mm 0 1mm !important; }
+    @endif
 </style>
 </head>
 <body>
 
     <!-- Top Centered Tricolor Bar (Green, Orange, White) -->
-    {!! \App\Support\OfficialDocumentAssets::tricolorBar('75mm', '3.2mm', '0 auto 4mm') !!}
+    {!! \App\Support\OfficialDocumentAssets::tricolorBar('75mm', ! empty($complementary['enabled']) ? '2.2mm' : '3.2mm', ! empty($complementary['enabled']) ? '0 auto 2mm' : '0 auto 4mm') !!}
 
     <!-- Header Table: Department (Left) & Coordinates (Right) -->
     <table class="header-table">
@@ -199,7 +212,7 @@
 
     @if ($doc->document_fee && (float) $doc->document_fee > 0)
         <!-- Official Fee Notice Banner -->
-        <div style="background: #f0fdf4; border: 1.5px solid #059669; color: #065f46; padding: 2.2mm 3.5mm; margin-bottom: 3.5mm; border-radius: 1mm; font-size: 8.3pt; font-weight: bold; text-align: center; letter-spacing: 0.3px;">
+        <div style="background: #f0fdf4; border: 1.5px solid #059669; color: #065f46; padding: {{ ! empty($complementary['enabled']) ? '1.3mm 3mm' : '2.2mm 3.5mm' }}; margin-bottom: {{ ! empty($complementary['enabled']) ? '1.8mm' : '3.5mm' }}; border-radius: 1mm; font-size: {{ ! empty($complementary['enabled']) ? '7.8pt' : '8.3pt' }}; font-weight: bold; text-align: center; letter-spacing: 0.3px;">
             {{ $t('cert.fee_notice', ['amount' => $doc->formattedDocumentFee()]) }}
         </div>
     @endif
@@ -269,6 +282,8 @@
         </div>
     @endif
 
+    @include('pdf.partials.complementary-insurance', ['compact' => true])
+
     <!-- Official Signatures Table (Ministerial / Governmental Layout) -->
     <table class="signatures-table">
         <tr>
@@ -276,21 +291,21 @@
                 <div class="sig-role">{{ $t('cert.sig_left_role') }}</div>
                 <div class="sig-sub">{{ $t('cert.sig_left_title') }}</div>
                 <div style="margin: 0.5mm 0 0.5mm -2mm;">
-                    <img src="{{ $stampAndSignatureSvg }}" style="width: 52mm; height: 27mm;" alt="Sceau & Signature">
+                    <img class="sig-stamp-img" src="{{ $stampAndSignatureSvg }}" style="width: 52mm; height: 27mm;" alt="Sceau & Signature">
                 </div>
                 <div class="sig-name">{{ $t('cert.sig_left_name') }}</div>
             </td>
             <td style="width: 48%; vertical-align: top; padding-left: 14mm;">
                 <div class="sig-role">{{ $t('cert.sig_right_role') }}</div>
                 <div class="sig-sub">{{ $t('cert.sig_right_title') }}</div>
-                <div style="height: 26mm; margin: 1.5mm 0 1.5mm;"></div>
+                <div class="sig-blank-box" style="height: 26mm; margin: 1.5mm 0 1.5mm;"></div>
                 <div class="sig-name">{{ $doc->first_name }} {{ $doc->last_name }}</div>
             </td>
         </tr>
     </table>
 
     <!-- Bottom Centered Tricolor Bar (Green, Orange, White) -->
-    {!! \App\Support\OfficialDocumentAssets::tricolorBar('75mm', '3.2mm', '4mm auto 0') !!}
+    {!! \App\Support\OfficialDocumentAssets::tricolorBar('75mm', ! empty($complementary['enabled']) ? '2.2mm' : '3.2mm', ! empty($complementary['enabled']) ? '2mm auto 0' : '4mm auto 0') !!}
 
 </body>
 </html>

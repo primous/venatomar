@@ -186,4 +186,18 @@ return array (
     'legal_notice_label' => 'Legal notice :',
     'register_note' => 'Registered in the official insurance register :brand.',
   ),
+  'complementary' => 
+  array (
+    'title' => 'Complementary insurance information',
+    'issuer_heading' => 'Issuing entity (Venatomar)',
+    'issuer_identity' => 'Legal name / Registration',
+    'issuer_role_label' => 'Capacity',
+    'coverage_scope_label' => 'Scope',
+    'insurer_heading' => 'Complementary insurer references',
+    'insurer_brand' => 'Insurer',
+    'insurer_entity' => 'Legal entity',
+    'insurer_reg' => 'Regulatory key',
+    'insurer_policy' => 'Collective policy',
+    'disclaimer' => 'Separation notice: this document is issued exclusively by :brand; any insurer referenced above is neither the issuer nor the signatory thereof.',
+  ),
 );

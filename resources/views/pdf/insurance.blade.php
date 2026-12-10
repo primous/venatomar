@@ -422,17 +422,17 @@
     </table>
 
     <!-- Section 5: Quotité & Déclaration de santé -->
-    <table style="width: 100%; border-collapse: collapse; margin-bottom: 2.5mm;">
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.8mm;">
         <tr>
             <td style="width: 49%; vertical-align: top; padding-right: 2mm;">
                 <div class="section-title" style="margin-top: 0;">5. {{ $t('sections.coverage') }}</div>
-                <div class="box-card" style="min-height: 20mm;">
+                <div class="box-card" style="min-height: 15mm;">
                     {{ $t('coverage_text', ['percent' => $doc->coverage_percent]) }}
                 </div>
             </td>
             <td style="width: 49%; vertical-align: top; padding-left: 2mm;">
                 <div class="section-title" style="margin-top: 0;">6. {{ $t('sections.health') }}</div>
-                <div class="box-card" style="min-height: 20mm;">
+                <div class="box-card" style="min-height: 15mm;">
                     {{ $t('health_text') }}
                 </div>
             </td>
@@ -440,11 +440,11 @@
     </table>
 
     <!-- Section 6: Documents & Exclusions -->
-    <table style="width: 100%; border-collapse: collapse; margin-bottom: 2.5mm;">
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.8mm;">
         <tr>
             <td style="width: 49%; vertical-align: top; padding-right: 2mm;">
                 <div class="section-title" style="margin-top: 0;">7. {{ $t('sections.documents') }}</div>
-                <div class="box-card" style="min-height: 24mm;">
+                <div class="box-card" style="min-height: 19mm;">
                     <ul>
                         @foreach ($t('documents') as $item)
                             <li>{{ $item }}</li>
@@ -454,7 +454,7 @@
             </td>
             <td style="width: 49%; vertical-align: top; padding-left: 2mm;">
                 <div class="section-title" style="margin-top: 0;">8. {{ $t('sections.exclusions') }}</div>
-                <div class="box-card" style="min-height: 24mm;">
+                <div class="box-card" style="min-height: 19mm;">
                     <ul>
                         @foreach ($t('exclusions') as $item)
                             <li>{{ $item }}</li>
@@ -467,16 +467,18 @@
 
     <!-- Section 7: Démarches & Étapes -->
     <div class="section-title">9. {{ $t('sections.steps') }}</div>
-    <div class="box-card" style="margin-bottom: 2.5mm;">
+    <div class="box-card" style="margin-bottom: 1.8mm;">
         <ol style="margin: 0; padding-left: 5mm;">
             @foreach ($t('steps') as $item)
-                <li style="margin-bottom: 0.8mm;">{{ $item }}</li>
+                <li style="margin-bottom: 0.6mm;">{{ $item }}</li>
             @endforeach
         </ol>
     </div>
 
+    @include('pdf.partials.complementary-insurance')
+
     <!-- Section 8: Cadre légal et notice -->
-    <div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 3px solid #f59e0b; padding: 2mm 2.5mm; font-size: 7.2pt; color: #78350f; line-height: 1.35; margin-bottom: 3mm;">
+    <div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 3px solid #f59e0b; padding: 1.6mm 2.2mm; font-size: 7.1pt; color: #78350f; line-height: 1.32; margin-bottom: 2mm;">
         <div><strong>{{ $t('info.legal_notice_label') }} :</strong> {{ $t('notice') }}</div>
         <div style="margin-top: 1mm; font-size: 6.8pt; color: #92400e;">
             {{ $t('cert.auth_code') }} : <strong>{{ $authCode ?? $doc->authCode() }}</strong> · {{ $t('info.register_note') }}

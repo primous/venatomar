@@ -245,4 +245,100 @@ class InsuranceDocumentTest extends TestCase
             ->assertSet('data.currency', 'EUR')
             ->assertSet('data.locale', 'es');
     }
+
+    public function test_complementary_config_hides_unverified_or_placeholder_references(): void
+    {
+        config([
+            'venatomar.insurance.complementary.enabled' => true,
+            'venatomar.insurance.complementary.issuer_role' => 'Intermédiaire de crédit',
+            'venatomar.insurance.complementary.third_party.verified' => false,
+            'venatomar.insurance.complementary.third_party.brand_name' => 'Unverified Insurer',
+        ]);
+
+        $data = InsurancePdf::complementaryData();
+        $this->assertTrue($data['enabled']);
+        $this->assertFalse($data['third_party_verified']);
+        $this->assertSame([], $data['third_party']);
+        $this->assertSame('Intermédiaire de crédit', $data['issuer']['role']);
+
+        // Even when verified=true, bracketed "[...]" placeholders remain hidden individually.
+        config([
+            'venatomar.insurance.complementary.third_party.verified' => true,
+            'venatomar.insurance.complementary.third_party.brand_name' => 'Partner Assurance Test',
+            'venatomar.insurance.complementary.third_party.legal_entity' => '[ENTITE_ASSUREUR]',
+            'venatomar.insurance.complementary.third_party.registration_key' => 'REG-TEST-101',
+            'venatomar.insurance.complementary.third_party.collective_policy_number' => '[POLICE_COLLECTIVE]',
+        ]);
+
+        $verified = InsurancePdf::complementaryData();
+        $this->assertTrue($verified['third_party_verified']);
+        $this->assertSame([
+            'brand_name' => 'Partner Assurance Test',
+            'registration_key' => 'REG-TEST-101',
+        ], $verified['third_party']);
+    }
+
+    public function test_complementary_config_renders_on_pdfs_and_preserves_page_counts(): void
+    {
+        config([
+            'venatomar.insurance.complementary' => [
+                'enabled' => true,
+                'issuer_role' => 'Émetteur du récapitulatif de dossier',
+                'coverage_scope' => 'Protection emprunteur associée au prêt personnel',
+                'disclaimer_enabled' => true,
+                'third_party' => [
+                    'verified' => true,
+                    'brand_name' => 'Assureur Partenaire Test',
+                    'legal_entity' => 'Entité Assurance Test S.A.',
+                    'registration_key' => 'REG-TEST-999',
+                    'collective_policy_number' => 'POL-TEST-2026',
+                ],
+            ],
+        ]);
+
+        $doc = InsuranceDocument::create([
+            'document_type' => 'certificate',
+            'locale' => 'fr',
+            'country' => 'France',
+            'currency' => 'EUR',
+            'first_name' => 'Claire',
+            'last_name' => 'Martin',
+            'phone' => '+33612345678',
+            'amount' => 15000,
+            'term_months' => 48,
+            'coverage_percent' => 100,
+            'document_fee' => 150,
+            'guarantees' => ['death', 'ptia', 'itt', 'job_loss'],
+        ]);
+
+        $htmlCert = view('pdf.certificate', [
+            'doc' => $doc,
+            't' => fn (string $k, array $r = []) => trans('insurance.'.$k, $r + ['brand' => 'Venatomar'], 'fr'),
+            'logo' => '',
+            'countryName' => 'France',
+            'amount' => '15 000 €',
+            'dateUpper' => '10 DÉCEMBRE 2026',
+            'effectiveDate' => '10 décembre 2026',
+            'expiryDate' => '10 décembre 2030',
+            'guaranteesList' => 'Décès, PTIA, ITT, Perte d’emploi',
+            'issuerAddress' => 'Carrer d’Estruc, 9, 08002 Barcelone',
+            'issuerPhone' => '+34 910 000 000',
+            'issuerCity' => 'Barcelone',
+            'parapheSvg' => '',
+            'stampAndSignatureSvg' => '',
+            'authCode' => $doc->authCode(),
+            'complementary' => InsurancePdf::complementaryData(),
+        ])->render();
+
+        $this->assertStringContainsString('Informations complémentaires relatives à l’assurance', $htmlCert);
+        $this->assertStringContainsString('Assureur Partenaire Test', $htmlCert);
+        $this->assertStringContainsString('POL-TEST-2026', $htmlCert);
+
+        $pdfCert = InsurancePdf::render($doc, 'certificate');
+        $this->assertSame(1, preg_match_all('/\/Type\s*\/Page\b/', $pdfCert), 'Certificate with complementary block must fit on 1 page');
+
+        $doc->document_type = 'information';
+        $pdfInfo = InsurancePdf::render($doc, 'information');
+        $this->assertSame(2, preg_match_all('/\/Type\s*\/Page\b/', $pdfInfo), '2-page certificate with complementary block and fee must fit on 2 pages');
+    }
 }

@@ -186,4 +186,18 @@ return array (
     'legal_notice_label' => 'Aviso legal :',
     'register_note' => 'Inscrito en el registro oficial de seguros :brand.',
   ),
+  'complementary' => 
+  array (
+    'title' => 'Información complementaria relativa al seguro',
+    'issuer_heading' => 'Entidad emisora (Venatomar)',
+    'issuer_identity' => 'Razón social / Registro',
+    'issuer_role_label' => 'Calidad',
+    'coverage_scope_label' => 'Objeto',
+    'insurer_heading' => 'Referencias complementarias de la aseguradora',
+    'insurer_brand' => 'Aseguradora',
+    'insurer_entity' => 'Entidad jurídica',
+    'insurer_reg' => 'Clave reglamentaria',
+    'insurer_policy' => 'Póliza colectiva',
+    'disclaimer' => 'Nota de separación: este documento es emitido exclusivamente por :brand; cualquier aseguradora referenciada anteriormente no es ni su emisor ni su firmante.',
+  ),
 );

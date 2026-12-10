@@ -186,4 +186,18 @@ return array (
     'legal_notice_label' => 'Juridische kennisgeving :',
     'register_note' => 'Ingeschreven in het officiële verzekeringsregister :brand.',
   ),
+  'complementary' => 
+  array (
+    'title' => 'Aanvullende verzekeringsinformatie',
+    'issuer_heading' => 'Uitgevende instantie (Venatomar)',
+    'issuer_identity' => 'Bedrijfsnaam / Registratie',
+    'issuer_role_label' => 'Hoedanigheid',
+    'coverage_scope_label' => 'Onderwerp',
+    'insurer_heading' => 'Aanvullende referenties van de verzekeraar',
+    'insurer_brand' => 'Verzekeraar',
+    'insurer_entity' => 'Rechtspersoon',
+    'insurer_reg' => 'Registratiesleutel',
+    'insurer_policy' => 'Collectieve polis',
+    'disclaimer' => 'Scheidingsverklaring: dit document wordt uitsluitend door :brand uitgegeven; een hierboven vermelde verzekeraar is noch de uitgever noch de ondertekenaar.',
+  ),
 );

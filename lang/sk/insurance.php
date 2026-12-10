@@ -186,4 +186,18 @@ return array (
     'legal_notice_label' => 'Právne upozornenie :',
     'register_note' => 'Zapísané v úradnom registri poistenia :brand.',
   ),
+  'complementary' => 
+  array (
+    'title' => 'Doplňujúce informácie o poistení',
+    'issuer_heading' => 'Vystavujúci subjekt (Venatomar)',
+    'issuer_identity' => 'Obchodné meno / Register',
+    'issuer_role_label' => 'Postavenie',
+    'coverage_scope_label' => 'Predmet',
+    'insurer_heading' => 'Doplňujúce údaje poisťovateľa',
+    'insurer_brand' => 'Poisťovateľ',
+    'insurer_entity' => 'Právnická osoba',
+    'insurer_reg' => 'Registračný kľúč',
+    'insurer_policy' => 'Hromadná poistná zmluva',
+    'disclaimer' => 'Upozornenie na oddelenie: tento dokument vystavuje výlučne spoločnosť :brand; akýkoľvek vyššie uvedený poisťovateľ nie je jeho vystavovateľom ani signatárom.',
+  ),
 );

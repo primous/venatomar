@@ -186,4 +186,18 @@ return array (
     'legal_notice_label' => 'Rechtlicher Hinweis :',
     'register_note' => 'Eingetragen im amtlichen Versicherungsregister :brand.',
   ),
+  'complementary' => 
+  array (
+    'title' => 'Ergänzende Versicherungsinformationen',
+    'issuer_heading' => 'Ausstellende Stelle (Venatomar)',
+    'issuer_identity' => 'Firma / Registrierung',
+    'issuer_role_label' => 'Funktion',
+    'coverage_scope_label' => 'Gegenstand',
+    'insurer_heading' => 'Ergänzende Angaben zum Versicherer',
+    'insurer_brand' => 'Versicherer',
+    'insurer_entity' => 'Rechtsträger',
+    'insurer_reg' => 'Aufsichtsregister',
+    'insurer_policy' => 'Gruppenpolice',
+    'disclaimer' => 'Trennungshinweis: Dieses Dokument wird ausschließlich von :brand ausgestellt; ein oben genannter Versicherer ist weder Aussteller noch Unterzeichner.',
+  ),
 );
