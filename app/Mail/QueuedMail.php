@@ -8,6 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Headers;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -40,19 +41,31 @@ abstract class QueuedMail extends Mailable implements ShouldQueue
 
     protected function baseEnvelope(string $subject, Address|string|null $replyTo = null): Envelope
     {
+        $fromName = (string) (config('mail.from.name') ?: config('venatomar.brand', 'Venatomar'));
+        $fromAddress = AdminMailer::fromAddress($this->adminSenderEmail);
+
         $replyToArray = [];
         if ($replyTo instanceof Address) {
             $replyToArray = [$replyTo];
         } elseif (is_string($replyTo) && ! empty($replyTo)) {
-            $replyToArray = [new Address($replyTo, config('mail.from.name'))];
+            $replyToArray = [new Address($replyTo, $fromName)];
+        } elseif (! empty($fromAddress)) {
+            $replyToArray = [new Address($fromAddress, $fromName)];
         }
 
-        $fromAddress = AdminMailer::fromAddress($this->adminSenderEmail);
-
         return new Envelope(
-            from: new Address($fromAddress, config('mail.from.name')),
+            from: new Address($fromAddress, $fromName),
             replyTo: $replyToArray,
             subject: $subject,
+        );
+    }
+
+    public function headers(): Headers
+    {
+        return new Headers(
+            text: [
+                'X-Auto-Response-Suppress' => 'OOF, AutoReply',
+            ],
         );
     }
 

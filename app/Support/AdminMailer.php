@@ -19,6 +19,10 @@ final class AdminMailer
 
     public static function mailerName(?string $adminEmail): ?string
     {
+        if (config('mail.single_sender', false)) {
+            return null;
+        }
+
         $email = strtolower(trim((string) $adminEmail));
         $mailer = self::MAILERS[$email] ?? null;
 
@@ -31,6 +35,10 @@ final class AdminMailer
 
     public static function fromAddress(?string $adminEmail): string
     {
+        if (config('mail.single_sender', false)) {
+            return (string) config('mail.from.address');
+        }
+
         $email = strtolower(trim((string) $adminEmail));
         if ($email !== '' && self::mailerName($email) !== null) {
             return $email;

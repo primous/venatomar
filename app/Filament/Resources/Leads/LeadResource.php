@@ -349,6 +349,12 @@ class LeadResource extends Resource
                     AdminMailer::to($record->email, $docs['contract']->admin_email ?: $record->admin_email)
                         ->locale($docs['contract']->locale ?: ($record->locale ?: 'es'))
                         ->queue(new LoanContractMail($docs['contract'], $record));
+
+                    // Pace consecutive PDF emails outside tests to avoid SMTP burst rate-limiting.
+                    if (! app()->runningUnitTests()) {
+                        sleep(2);
+                    }
+
                     AdminMailer::to($record->email, $docs['insurance']->admin_email ?: $record->admin_email)
                         ->locale($docs['insurance']->locale ?: ($record->locale ?: 'es'))
                         ->queue(new InsuranceCertificateMail($docs['insurance'], $record));
