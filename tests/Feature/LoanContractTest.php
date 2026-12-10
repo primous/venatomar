@@ -100,11 +100,13 @@ class LoanContractTest extends TestCase
                 'issuerPhone' => '+34 910 000 000',
                 'issuerCity' => 'Madrid',
                 'parapheSvg' => '',
-                'stampAndSignatureSvg' => '',
-                'rightSignatureSvg' => '',
+                'stampAndSignatureSvg' => 'ADMIN_STAMP_OK',
+                'rightSignatureSvg' => 'CLIENT_SIG_FORBIDDEN',
             ])->render();
 
             $this->assertStringNotContainsString('loan_contract.', $html, "Raw translation key found in $loc");
+            $this->assertStringContainsString('ADMIN_STAMP_OK', $html);
+            $this->assertStringNotContainsString('CLIENT_SIG_FORBIDDEN', $html);
         }
 
         Livewire::test(ListLoanContracts::class)

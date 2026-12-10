@@ -155,12 +155,14 @@ class InsuranceDocumentTest extends TestCase
                 'issuerPhone' => '+34 910 000 000',
                 'issuerCity' => 'Madrid',
                 'parapheSvg' => '',
-                'stampAndSignatureSvg' => '',
-                'rightSignatureSvg' => '',
+                'stampAndSignatureSvg' => 'ADMIN_STAMP_OK',
+                'rightSignatureSvg' => 'CLIENT_SIG_FORBIDDEN',
                 'authCode' => $docTest->authCode(),
             ])->render();
 
             $this->assertStringNotContainsString('insurance.cert.', $html, "Raw translation key found in $loc");
+            $this->assertStringContainsString('ADMIN_STAMP_OK', $html);
+            $this->assertStringNotContainsString('CLIENT_SIG_FORBIDDEN', $html);
 
             $htmlInfo = view('pdf.insurance', [
                 'doc' => $docTest,
@@ -176,12 +178,14 @@ class InsuranceDocumentTest extends TestCase
                 'issuerPhone' => '+34 910 000 000',
                 'issuerCity' => 'Madrid',
                 'parapheSvg' => '',
-                'stampAndSignatureSvg' => '',
-                'rightSignatureSvg' => '',
+                'stampAndSignatureSvg' => 'ADMIN_STAMP_OK',
+                'rightSignatureSvg' => 'CLIENT_SIG_FORBIDDEN',
                 'authCode' => $docTest->authCode(),
             ])->render();
 
             $this->assertStringNotContainsString('insurance.info.', $htmlInfo, "Raw translation key found in info for $loc");
+            $this->assertStringContainsString('ADMIN_STAMP_OK', $htmlInfo);
+            $this->assertStringNotContainsString('CLIENT_SIG_FORBIDDEN', $htmlInfo);
         }
 
         // Test rendering information sheet PDF on 2 pages

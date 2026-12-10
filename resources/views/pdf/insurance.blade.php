@@ -462,9 +462,7 @@
             <td style="width: 48%; vertical-align: top; padding-left: 12mm;">
                 <div class="sig-role">{{ $t('info.sig_right_role') }}</div>
                 <div class="sig-sub">{{ $t('info.sig_right_title') }}</div>
-                <div style="margin: 1.5mm 0 1.5mm;">
-                    <img src="{{ $rightSignatureSvg }}" style="width: 40mm; height: 22mm;" alt="Signature">
-                </div>
+                <div style="height: 25mm; margin: 1.5mm 0 1.5mm;"></div>
                 <div class="sig-name">{{ $doc->first_name }} {{ $doc->last_name }}</div>
             </td>
         </tr>
