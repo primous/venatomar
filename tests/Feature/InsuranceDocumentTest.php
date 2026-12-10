@@ -248,6 +248,12 @@ class InsuranceDocumentTest extends TestCase
 
     public function test_complementary_config_hides_unverified_or_placeholder_references(): void
     {
+        // Out-of-the-box default: complementary section is enabled for Venatomar while third-party stays off.
+        $default = InsurancePdf::complementaryData();
+        $this->assertTrue($default['enabled']);
+        $this->assertFalse($default['third_party_verified']);
+        $this->assertSame([], $default['third_party']);
+
         config([
             'venatomar.insurance.complementary.enabled' => true,
             'venatomar.insurance.complementary.issuer_role' => 'Intermédiaire de crédit',

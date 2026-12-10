@@ -21,11 +21,15 @@
                         @if (! empty($issuer['tax_id'])) · CIF {{ $issuer['tax_id'] }} @endif
                         @if (! empty($issuer['intermediary_number'])) · Reg. {{ $issuer['intermediary_number'] }} @endif
                     </div>
-                    @if (! empty($issuer['role']))
-                        <div><strong>{{ $t('complementary.issuer_role_label') }} :</strong> {{ $issuer['role'] }}</div>
+                    @php
+                        $roleText = ! empty($issuer['role']) ? $issuer['role'] : $t('complementary.default_role');
+                        $scopeText = ! empty($issuer['coverage_scope']) ? $issuer['coverage_scope'] : $t('complementary.default_scope');
+                    @endphp
+                    @if (! empty($roleText))
+                        <div><strong>{{ $t('complementary.issuer_role_label') }} :</strong> {{ $roleText }}</div>
                     @endif
-                    @if (! empty($issuer['coverage_scope']))
-                        <div><strong>{{ $t('complementary.coverage_scope_label') }} :</strong> {{ $issuer['coverage_scope'] }}</div>
+                    @if (! empty($scopeText))
+                        <div><strong>{{ $t('complementary.coverage_scope_label') }} :</strong> {{ $scopeText }}</div>
                     @endif
                 </td>
                 @if (! empty($thirdParty))

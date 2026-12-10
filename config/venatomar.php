@@ -51,7 +51,7 @@ return [
     */
     'insurance' => [
         'complementary' => [
-            'enabled' => env('VENATOMAR_INSURANCE_COMPLEMENTARY_ENABLED', false),
+            'enabled' => env('VENATOMAR_INSURANCE_COMPLEMENTARY_ENABLED', true),
             'issuer_role' => env('VENATOMAR_INSURANCE_ISSUER_ROLE', ''),
             'coverage_scope' => env('VENATOMAR_INSURANCE_COVERAGE_SCOPE', ''),
             'disclaimer_enabled' => env('VENATOMAR_INSURANCE_DISCLAIMER_ENABLED', true),
