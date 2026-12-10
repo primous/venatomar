@@ -56,6 +56,8 @@ return [
             'coverage_scope' => env('VENATOMAR_INSURANCE_COVERAGE_SCOPE', ''),
             'disclaimer_enabled' => env('VENATOMAR_INSURANCE_DISCLAIMER_ENABLED', true),
             'third_party' => [
+                // Supported values: 'unverified' | 'pending' | 'verified'. Only 'verified' renders on client PDFs.
+                'validation_status' => env('VENATOMAR_INSURANCE_VALIDATION_STATUS', 'unverified'),
                 'verified' => env('VENATOMAR_INSURANCE_THIRD_PARTY_VERIFIED', false),
                 'brand_name' => env('VENATOMAR_PARTNER_INSURER_BRAND', '[ASSUREUR_TIERS]'),
                 'legal_entity' => env('VENATOMAR_PARTNER_INSURER_ENTITY', '[ENTITE_ASSUREUR]'),

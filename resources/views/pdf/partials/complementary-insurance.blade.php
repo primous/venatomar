@@ -51,7 +51,7 @@
                 @endif
             </tr>
         </table>
-        @if (! empty($comp['disclaimer_enabled']))
+        @if (! empty($comp['disclaimer_enabled']) && ! empty($thirdParty))
             <div style="margin-top: 0.8mm; padding-top: 0.7mm; border-top: 0.5px solid #e2e8f0; font-size: {{ $isCompact ? '6pt' : '6.4pt' }}; color: #475569; font-style: italic;">
                 {{ $t('complementary.disclaimer') }}
             </div>

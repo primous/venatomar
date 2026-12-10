@@ -86,7 +86,9 @@ final class InsurancePdf
         $enabled = filter_var($cfg['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
         $tpCfg = $cfg['third_party'] ?? [];
-        $thirdPartyVerified = $enabled && filter_var($tpCfg['verified'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $status = (string) ($tpCfg['validation_status'] ?? 'unverified');
+        $isStatusVerified = $status === 'verified' || filter_var($tpCfg['verified'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $thirdPartyVerified = $enabled && $isStatusVerified;
 
         $thirdParty = $thirdPartyVerified ? array_filter([
             'brand_name' => Venatomar::filled($tpCfg['brand_name'] ?? null),
@@ -97,6 +99,7 @@ final class InsurancePdf
 
         return [
             'enabled' => $enabled,
+            'validation_status' => $thirdPartyVerified ? 'verified' : ($status === 'pending' ? 'pending' : 'unverified'),
             'disclaimer_enabled' => filter_var($cfg['disclaimer_enabled'] ?? true, FILTER_VALIDATE_BOOLEAN),
             'issuer' => [
                 'company_name' => Venatomar::filled(config('venatomar.legal.company_name')) ?? 'Venatomar',

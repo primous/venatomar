@@ -251,12 +251,36 @@ class InsuranceDocumentTest extends TestCase
         // Out-of-the-box default: complementary section is enabled for Venatomar while third-party stays off.
         $default = InsurancePdf::complementaryData();
         $this->assertTrue($default['enabled']);
+        $this->assertSame('unverified', $default['validation_status']);
         $this->assertFalse($default['third_party_verified']);
         $this->assertSame([], $default['third_party']);
+
+        // When no third-party insurer is shown, the third-party separation note stays hidden on client PDFs.
+        $docDefault = InsuranceDocument::create([
+            'document_type' => 'information',
+            'locale' => 'fr',
+            'country' => 'France',
+            'currency' => 'EUR',
+            'first_name' => 'Luc',
+            'last_name' => 'Bernard',
+            'phone' => '+33611223344',
+            'amount' => 5000,
+            'term_months' => 12,
+            'coverage_percent' => 100,
+            'guarantees' => ['death'],
+        ]);
+        $htmlNoThirdParty = view('pdf.partials.complementary-insurance', [
+            't' => fn (string $k, array $r = []) => trans('insurance.'.$k, $r + ['brand' => 'Venatomar'], 'fr'),
+            'complementary' => $default,
+        ])->render();
+        $this->assertStringContainsString('Entité émettrice (Venatomar)', $htmlNoThirdParty);
+        $this->assertStringNotContainsString('Mention de séparation', $htmlNoThirdParty);
+        $docDefault->delete();
 
         config([
             'venatomar.insurance.complementary.enabled' => true,
             'venatomar.insurance.complementary.issuer_role' => 'Intermédiaire de crédit',
+            'venatomar.insurance.complementary.third_party.validation_status' => 'pending',
             'venatomar.insurance.complementary.third_party.verified' => false,
             'venatomar.insurance.complementary.third_party.brand_name' => 'Unverified Insurer',
         ]);
