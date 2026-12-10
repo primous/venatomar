@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Seguro de protección de pagos',
-  'subtitle' => 'Ficha informativa personalizada',
+  'subtitle' => 'Certificado de seguro de crédito personalizado',
   'reference' => 'Referencia',
   'date' => 'Fecha',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Deportes o actividades de riesgo',
     2 => 'Baja voluntaria o dimisión (no cubierta por la garantía de desempleo)',
   ),
-  'notice' => 'Documento informativo elaborado por :brand, entidad de crédito y préstamos personales. Este documento certifica las garantías asociadas a su solicitud de financiación directa.',
+  'notice' => 'Certificado de seguro emitido por :brand, entidad de crédito y préstamos personales. Este documento certifica las garantías asociadas a su solicitud de financiación directa.',
   'contact' => 'Contacto',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'FICHA INFORMATIVA DE SEGURO DE CRÉDITO',
+    'title' => 'CERTIFICADO DE SEGURO',
+    'header_doc_label' => 'Certificado de Seguro de Crédito',
+    'header_policy_label' => 'Póliza Colectiva',
+    'header_insurer_label' => 'Aseguradora / Emisor',
+    'header_reg_label' => 'Clave de inscripción / Registro',
     'header_brand' => ':brand Servicios Financieros',
     'header_dept' => 'Departamento de Seguros y Cobertura de Riesgos',
-    'header_sub_dept' => 'Dirección de Información y Suscripciones',
+    'header_sub_dept' => 'Dirección de Seguros y Suscripciones',
     'header_director' => 'La Dirección de Seguros',
     'city_prefix' => ':city, a',
-    'lead_communique' => 'La Dirección de Seguros y Protección de los Prestatarios comunica.',
-    'body_p1' => 'La presente ficha de información precontractual se emite a favor de D./Dña. :name, titular del documento de identidad N.º :id_number:birth, con residencia en :country:address, teléfono :phone:email, relativa a las condiciones estatutarias de cobertura del préstamo concedido por :lender.',
+    'lead_communique' => 'La Dirección de Seguros y Protección de los Prestatarios certifica.',
+    'body_p1' => 'El presente certificado de seguro se emite a favor de D./Dña. :name, titular del documento de identidad N.º :id_number:birth, con residencia en :country:address, teléfono :phone:email, relativo a las condiciones estatutarias de cobertura del préstamo concedido por :lender.',
     'body_p2' => 'El préstamo objeto del seguro asciende a un capital en principal de :amount, amortizable en un plazo de :term, con fecha de entrada en vigor establecida el :effective_date:expiry_date.',
     'body_p3' => 'El seguro de protección de pagos cubre el reembolso de las cuotas o del capital pendiente en caso de siniestro cubierto. La cobertura se contrata con un porcentaje del :quota % e incluye las siguientes coberturas: :guarantees. Las indemnizaciones se abonarán directamente a la entidad prestamista en caso de siniestro reconocido.',
-    'body_p4' => 'El presente documento se entrega al prestatario a efectos de nota explicativa e información precontractual oficial, conforme a la normativa vigente.',
+    'body_p4' => 'El presente certificado se entrega al prestatario para acreditar oficialmente su cobertura de seguro, conforme a la normativa vigente.',
     'sig_left_role' => 'Por la Dirección de Seguros y P.O.',
     'sig_left_title' => 'El Director de Seguros,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'Para información y recepción',
     'sig_right_title' => 'El Prestatario / Asegurado',
-    'fee_notice' => 'Gastos de emisión : La formalización de este documento tiene un coste de : :amount',
-    'page2_subtitle' => 'Documento oficial precontractual (Página 2 / 2)',
+    'fee_notice' => 'Gastos de emisión : La formalización de este certificado tiene un coste de : :amount',
+    'page2_subtitle' => 'Certificado de seguro oficial (Página 2 / 2)',
     'legal_notice_label' => 'Aviso legal :',
     'register_note' => 'Inscrito en el registro oficial de seguros :brand.',
   ),

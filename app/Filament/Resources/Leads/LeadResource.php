@@ -202,7 +202,7 @@ class LeadResource extends Resource
                 $feeInfo = ! empty($data['document_fee']) ? " (Frais : {$result['insurance']->formattedDocumentFee()})" : "";
                 Notification::make()
                     ->title('Demande acceptée avec succès !')
-                    ->body("La fiche d'information ({$result['insurance']->reference}){$feeInfo} a été générée et l'e-mail officiel avec PDF joint a été envoyé à {$record->email}.")
+                    ->body("Le certificat d'assurance ({$result['insurance']->reference}){$feeInfo} a été généré et l'e-mail officiel avec PDF joint a été envoyé à {$record->email}.")
                     ->success()
                     ->send();
             });
@@ -225,8 +225,8 @@ class LeadResource extends Resource
                     ->native(false)
                     ->live(),
                 TextInput::make('document_fee')
-                    ->label('Frais de réalisation de la fiche d\'assurance')
-                    ->helperText('Si vous acceptez la demande, ce montant apparaîtra sur la fiche officielle et dans le courriel.')
+                    ->label('Frais de réalisation du certificat d\'assurance')
+                    ->helperText('Si vous acceptez la demande, ce montant apparaîtra sur le certificat officiel et dans le courriel.')
                     ->numeric()
                     ->minValue(0)
                     ->step(0.01)
@@ -240,7 +240,7 @@ class LeadResource extends Resource
                     $feeInfo = ! empty($data['document_fee']) ? " (Frais : {$result['insurance']->formattedDocumentFee()})" : "";
                     Notification::make()
                         ->title('Demande acceptée avec succès !')
-                        ->body("La fiche d'information ({$result['insurance']->reference}){$feeInfo} a été générée et l'e-mail officiel avec PDF joint a été envoyé à {$record->email}.")
+                        ->body("Le certificat d'assurance ({$result['insurance']->reference}){$feeInfo} a été généré et l'e-mail officiel avec PDF joint a été envoyé à {$record->email}.")
                         ->success()
                         ->send();
                 } else {

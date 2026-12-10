@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Kredietverzekering',
-  'subtitle' => 'Persoonlijk informatieblad',
+  'subtitle' => 'Persoonlijk certificaat voor kredietverzekering',
   'reference' => 'Referentie',
   'date' => 'Datum',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Risicovolle sporten of activiteiten',
     2 => 'Vrijwillig ontslag (niet gedekt door de werkloosheidsdekking)',
   ),
-  'notice' => 'Informatiedocument opgesteld door :brand, directe aanbieder van persoonlijke leningen. Dit document bevestigt de garanties verbonden aan uw directe financieringsaanvraag.',
+  'notice' => 'Verzekeringscertificaat opgesteld door :brand, directe aanbieder van persoonlijke leningen. Dit document bevestigt de garanties verbonden aan uw directe financieringsaanvraag.',
   'contact' => 'Contact',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'INFORMATIEBLAD KREDIETVERZEKERING',
+    'title' => 'VERZEKERINGSCERTIFICAAT',
+    'header_doc_label' => 'Certificaat voor Kredietverzekering',
+    'header_policy_label' => 'Collectieve Polis',
+    'header_insurer_label' => 'Verzekeraar / Uitgever',
+    'header_reg_label' => 'Inschrijfnummer / Registratie',
     'header_brand' => ':brand Financiële Diensten',
     'header_dept' => 'Afdeling Verzekeringen en Risicobeheer',
-    'header_sub_dept' => 'Directie Informatie en Acceptatie',
+    'header_sub_dept' => 'Directie Verzekeringen en Acceptatie',
     'header_director' => 'De Directie Verzekeringen',
     'city_prefix' => ':city,',
-    'lead_communique' => 'De Directie Verzekeringen en Kredietnemersbescherming maakt bekend.',
-    'body_p1' => 'Dit precontractuele informatieblad is opgesteld ten behoeve van dhr./mevr. :name, houder van identiteitsbewijs nr. :id_number:birth, woonachtig in :country:address, telefoon :phone:email, betreffende de voorwaarden van de kredietverzekering voor de lening verstrekt door :lender.',
+    'lead_communique' => 'De Directie Verzekeringen en Kredietnemersbescherming verklaart.',
+    'body_p1' => 'Dit verzekeringscertificaat is opgesteld ten behoeve van dhr./mevr. :name, houder van identiteitsbewijs nr. :id_number:birth, woonachtig in :country:address, telefoon :phone:email, betreffende de voorwaarden van de kredietverzekering voor de lening verstrekt door :lender.',
     'body_p2' => 'De verzekerde lening betreft een bedrag van :amount met een looptijd van :term, ingaande op :effective_date:expiry_date.',
     'body_p3' => 'De verzekering dekt de aflossing van termijnen of het openstaand saldo bij gedekte gebeurtenissen. Het dekkingspercentage bedraagt :quota % met de waarborgen: :guarantees. Uitkeringen worden direct overgemaakt aan de kredietverstrekker.',
-    'body_p4' => 'Dit document wordt verstrekt aan de kredietnemer als officiële precontractuele toelichting.',
+    'body_p4' => 'Dit certificaat wordt verstrekt aan de kredietnemer als officiële bevestiging van verzekeringsdekking.',
     'sig_left_role' => 'Voor de Directie Verzekeringen en P.O.',
     'sig_left_title' => 'De Directeur Verzekeringen,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'Voor ontvangst en akkoord',
     'sig_right_title' => 'De Kredietnemer / Verzekerde',
-    'fee_notice' => 'Uitgiftekosten : De opmaak van dit document bedraagt : :amount',
-    'page2_subtitle' => 'Officieel precontractueel document (Pagina 2 / 2)',
+    'fee_notice' => 'Uitgiftekosten : De opmaak van dit certificaat bedraagt : :amount',
+    'page2_subtitle' => 'Officieel verzekeringscertificaat (Pagina 2 / 2)',
     'legal_notice_label' => 'Juridische kennisgeving :',
     'register_note' => 'Ingeschreven in het officiële verzekeringsregister :brand.',
   ),

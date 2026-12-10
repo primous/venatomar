@@ -111,7 +111,7 @@ return [
         'doc_type' => 'Type de document',
         'doc_types' => [
             'certificate' => 'Certificat d’assurance crédit (officiel)',
-            'information' => 'Fiche d’information personnalisée',
+            'information' => 'Certificat d’assurance (détaillé 2 pages)',
         ],
         'doc_language' => 'Langue du document', 'country' => 'Pays du client', 'country_help' => 'Tapez n’importe quel pays, ou choisissez une suggestion.', 'currency' => 'Devise',
         'first_name' => 'Prénom', 'last_name' => 'Nom', 'phone' => 'Numéro de téléphone', 'document_number' => 'N° de pièce d’identité (facultatif)',
@@ -125,7 +125,7 @@ return [
         'effective_date' => 'Date de prise d’effet',
         'amount' => 'Montant', 'term' => 'Durée (mois)', 'lender' => 'Prêteur (facultatif)', 'coverage' => 'Quotité (%)',
         'guarantees' => 'Garanties souhaitées', 'reference' => 'Référence', 'client' => 'Client', 'date' => 'Créée le', 'by' => 'Par',
-        'download' => 'Télécharger le PDF', 'download_certificate' => 'Certificat', 'download_info' => 'Fiche info',
+        'download' => 'Télécharger le PDF', 'download_certificate' => 'Certificat', 'download_info' => 'Certificat Ass.',
         'generate' => 'Générer le PDF', 'created' => 'Document créé : le PDF est prêt à télécharger.',
         'months' => ':count mois',
         'guarantee_names' => ['death' => 'Décès', 'ptia' => 'PTIA', 'itt' => 'ITT (arrêt de travail)', 'ipt' => 'IPT (invalidité ≥ 66 %)', 'ipp' => 'IPP (invalidité 33–65 %)', 'job_loss' => 'Perte d’emploi'],

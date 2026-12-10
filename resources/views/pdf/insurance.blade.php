@@ -5,7 +5,7 @@
 <title>{{ $t('info.title') }} · {{ $doc->reference }}</title>
 <style>
     @page {
-        margin: 8mm 14mm 8mm 14mm;
+        margin: 7mm 14mm 7mm 14mm;
         size: a4 portrait;
     }
     * {
@@ -59,18 +59,36 @@
         color: #1f2937;
         line-height: 1.3;
     }
+    .ins-square-header {
+        width: 100%;
+        border: 1.5px solid #0E7C66;
+        border-radius: 0;
+        margin-bottom: 1mm;
+    }
+    .ins-square-banner {
+        width: 100%;
+        background: #0E7C66;
+        color: #ffffff;
+        padding: 2mm 3.2mm;
+    }
+    .ins-square-strip {
+        width: 100%;
+        background: #f8fafc;
+        border-top: 1px solid #0E7C66;
+        padding: 1mm 3.2mm;
+    }
     .meta-table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 2.5mm;
-        margin-bottom: 3.5mm;
+        margin-top: 1mm;
+        margin-bottom: 1.5mm;
     }
     .doc-title-block {
         text-align: center;
-        margin: 2mm 0 3.5mm;
+        margin: 1mm 0 1.8mm;
     }
     .doc-title {
-        font-size: 12pt;
+        font-size: 11.5pt;
         font-weight: bold;
         color: #111827;
         text-transform: uppercase;
@@ -79,25 +97,25 @@
         margin: 0;
     }
     .doc-subtitle {
-        font-size: 7.8pt;
+        font-size: 7.5pt;
         color: #4b5563;
         font-style: italic;
-        margin-top: 1mm;
+        margin-top: 0.6mm;
     }
     .lead-communique {
         text-indent: 8mm;
         font-weight: 600;
-        margin-bottom: 3mm;
-        font-size: 8.3pt;
+        margin-bottom: 2mm;
+        font-size: 8.1pt;
         color: #111827;
     }
     .section-title {
-        font-size: 8.2pt;
+        font-size: 8pt;
         font-weight: bold;
         color: #0E7C66;
         text-transform: uppercase;
         letter-spacing: 0.4px;
-        margin: 2.5mm 0 1.5mm;
+        margin: 1.8mm 0 1.2mm;
         padding-bottom: 0.8mm;
         border-bottom: 1px solid #e5e7eb;
     }
@@ -107,7 +125,7 @@
         font-size: 7.8pt;
     }
     .grid-table td {
-        padding: 1.2mm 2mm;
+        padding: 1mm 1.8mm;
         border: 1px solid #e5e7eb;
         vertical-align: middle;
     }
@@ -124,11 +142,11 @@
         background: #f8fafc;
         border: 1px solid #e2e8f0;
         border-left: 3px solid #0E7C66;
-        padding: 2mm 2.5mm;
-        font-size: 7.8pt;
-        line-height: 1.35;
+        padding: 1.5mm 2.2mm;
+        font-size: 7.6pt;
+        line-height: 1.32;
         color: #1f2937;
-        margin-bottom: 2.5mm;
+        margin-bottom: 2mm;
     }
     .box-card {
         background: #ffffff;
@@ -149,13 +167,13 @@
         color: #ffffff;
         font-weight: bold;
         text-transform: uppercase;
-        padding: 1.4mm 2mm;
+        padding: 1.1mm 1.8mm;
         text-align: left;
-        font-size: 7.2pt;
+        font-size: 7.1pt;
         border: 1px solid #0E7C66;
     }
     table.guarantees-table td {
-        padding: 1.4mm 2mm;
+        padding: 1.1mm 1.8mm;
         border: 1px solid #e5e7eb;
         vertical-align: top;
     }
@@ -223,47 +241,64 @@
     <!-- ==================== PAGE 1 ==================== -->
 
     <!-- Top Centered Tricolor Bar (Green, Orange, White) -->
-    {!! \App\Support\OfficialDocumentAssets::tricolorBar('75mm', '3mm', '0 auto 3.5mm') !!}
+    {!! \App\Support\OfficialDocumentAssets::tricolorBar('75mm', '2mm', '0 auto 1.8mm') !!}
 
-    <!-- Header Table: Department (Left) & Coordinates (Right) -->
-    <table class="header-table">
-        <tr>
-            <td style="width: 58%; vertical-align: top;">
-                <table style="border-collapse: collapse;">
-                    <tr>
-                        <td style="vertical-align: middle; width: 12mm;">
-                            <img src="{{ $logo }}" style="width: 11mm; height: 11mm;" alt="">
-                        </td>
-                        <td style="vertical-align: middle; padding-left: 2.5mm;">
-                            <div class="brand-title">{{ $t('info.header_brand') }}</div>
-                            <div class="dept-title">{{ $t('info.header_dept') }}</div>
-                            {!! \App\Support\OfficialDocumentAssets::subTricolorBar() !!}
-                            <div class="sub-dept">{{ $t('info.header_sub_dept') }}</div>
-                        </td>
-                    </tr>
-                </table>
-                <div class="director-title">{{ $t('info.header_director') }}</div>
-            </td>
-            <td style="width: 42%; vertical-align: top;">
-                <div class="contact-box">
-                    <div>{{ $issuerAddress }}</div>
-                    <div>Tél : {{ $issuerPhone }}</div>
-                    <div>{{ $contactEmail ?? 'info@venatomar.com' }}</div>
-                    <div style="font-weight: bold; color: #0E7C66;">www.venatomar.com</div>
-                </div>
-            </td>
-        </tr>
-    </table>
+    <!-- Square Structured Insurance Header Block -->
+    <div class="ins-square-header">
+        <div class="ins-square-banner">
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td style="width: 68%; vertical-align: top; text-align: left; padding-right: 3mm;">
+                        <div style="font-size: 10.5pt; font-weight: bold; color: #ffffff; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 0.8mm;">
+                            {{ $t('info.title') }}
+                        </div>
+                        <div style="font-size: 7.4pt; color: #ffffff; line-height: 1.38;">
+                            <div><strong>{{ $t('info.header_doc_label') }}</strong> · {{ $t('info.header_brand') }}</div>
+                            <div>{{ $t('info.header_insurer_label') }} : <strong>{{ $insurerName ?? 'Venatomar Servicios Financieros (Leads for Finance S.L.U)' }}</strong></div>
+                            <div style="font-size: 6.9pt; color: #d1fae5;">{{ $t('info.header_reg_label') }} : <strong>{{ $insurerRegistration ?? 'CIF B67406025 · Reg. B12345678' }}</strong></div>
+                        </div>
+                    </td>
+                    <td style="width: 32%; vertical-align: top; text-align: right;">
+                        <table style="border-collapse: collapse; margin-left: auto; margin-bottom: 1.4mm;">
+                            <tr>
+                                <td style="vertical-align: middle; background: #ffffff; border: 1px solid #ffffff; padding: 0.4mm; width: 8mm; height: 8mm;">
+                                    <img src="{{ $logo }}" style="width: 7.5mm; height: 7.5mm; display: block;" alt="">
+                                </td>
+                                <td style="vertical-align: middle; padding-left: 1.6mm; text-align: left;">
+                                    <div style="font-size: 8.2pt; font-weight: bold; color: #ffffff; letter-spacing: 0.4px; line-height: 1.05;">VENATOMAR</div>
+                                    <div style="font-size: 6pt; color: #d1fae5; line-height: 1.1;">Servicios Financieros</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="font-size: 7.3pt; font-weight: bold; color: #ffffff; line-height: 1.25;">{{ $t('info.header_policy_label') }}</div>
+                        <div style="font-size: 8.5pt; font-weight: bold; color: #ffffff; letter-spacing: 0.3px;">N° {{ $collectivePolicyNumber ?? 'VTM-2026-001' }}</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="ins-square-strip">
+            <table style="width: 100%; border-collapse: collapse; font-size: 6.7pt; color: #1f2937;">
+                <tr>
+                    <td style="width: 48%; vertical-align: middle; text-align: left;">
+                        <strong>{{ $t('info.header_dept') }}</strong> · <span style="color: #047857; font-weight: bold;">{{ $t('info.header_director') }}</span>
+                    </td>
+                    <td style="width: 52%; vertical-align: middle; text-align: right;">
+                        {{ $issuerAddress }} · Tél : {{ $issuerPhone }} · {{ $contactEmail ?? 'info@venatomar.com' }} · <strong style="color: #0E7C66;">www.venatomar.com</strong>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
 
     <!-- Reference & Stamped Date Row -->
     <table class="meta-table">
         <tr>
             <td style="width: 55%; vertical-align: bottom;">
                 <div style="margin-bottom: -1mm; margin-left: 5mm;">
-                    <img src="{{ $parapheSvg }}" style="width: 25mm; height: 11mm;" alt="">
+                    <img src="{{ $parapheSvg }}" style="width: 21mm; height: 9mm;" alt="">
                 </div>
                 <div style="font-size: 8.2pt; font-weight: bold; color: #111827;">
-                    N° <span style="text-decoration: underline;">{{ $doc->reference }}</span>/VTM/INF/2026
+                    N° <span style="text-decoration: underline;">{{ $doc->reference }}</span>/VTM/ASS/2026
                 </div>
             </td>
             <td style="width: 45%; vertical-align: bottom; text-align: right;">
@@ -282,7 +317,7 @@
 
     @if ($doc->document_fee && (float) $doc->document_fee > 0)
         <!-- Official Fee Notice Banner -->
-        <div style="background: #f0fdf4; border: 1.5px solid #059669; color: #065f46; padding: 2.2mm 3.5mm; margin-bottom: 3.5mm; border-radius: 1mm; font-size: 8.3pt; font-weight: bold; text-align: center; letter-spacing: 0.3px;">
+        <div style="background: #f0fdf4; border: 1.5px solid #059669; color: #065f46; padding: 1.5mm 3mm; margin-bottom: 2mm; border-radius: 1mm; font-size: 8pt; font-weight: bold; text-align: center; letter-spacing: 0.3px;">
             {{ $t('info.fee_notice', ['amount' => $doc->formattedDocumentFee()]) }}
         </div>
     @endif
@@ -354,7 +389,7 @@
     </table>
 
     <!-- Bottom Centered Tricolor Bar (Page 1) -->
-    {!! \App\Support\OfficialDocumentAssets::tricolorBar('75mm', '2.5mm', '4mm auto 0') !!}
+    {!! \App\Support\OfficialDocumentAssets::tricolorBar('75mm', '2mm', '2.5mm auto 0') !!}
 
 
     <!-- ==================== PAGE 2 ==================== -->
@@ -380,7 +415,7 @@
                 </table>
             </td>
             <td style="width: 45%; vertical-align: middle; text-align: right; font-size: 7.2pt; color: #6b7280;">
-                <div>N° <strong>{{ $doc->reference }}</strong>/VTM/INF/2026 · {{ $t('info.title') }}</div>
+                <div>N° <strong>{{ $doc->reference }}</strong>/VTM/ASS/2026 · {{ $t('info.title') }}</div>
                 <div style="color: #0E7C66; font-weight: bold;">{{ $t('info.page2_subtitle') }}</div>
             </td>
         </tr>

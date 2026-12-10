@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Poistenie úveru',
-  'subtitle' => 'Personalizovaný informačný list',
+  'subtitle' => 'Personalizovaný certifikát poistenia úveru',
   'reference' => 'Referencia',
   'date' => 'Dátum',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Rizikové športy alebo činnosti',
     2 => 'Dobrovoľná výpoveď (nie je krytá poistením straty zamestnania)',
   ),
-  'notice' => 'Informačný dokument vypracovaný spoločnosťou :brand, priamym poskytovateľom osobných úverov. Tento dokument potvrdzuje záruky spojené s vašou žiadosťou o priame financovanie.',
+  'notice' => 'Poistný certifikát vystavený spoločnosťou :brand, priamym poskytovateľom osobných úverov. Tento dokument potvrdzuje záruky spojené s vašou žiadosťou o priame financovanie.',
   'contact' => 'Kontakt',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'INFORMAČNÝ LIST POISTENIA ÚVERU',
+    'title' => 'POISTNÝ CERTIFIKÁT',
+    'header_doc_label' => 'Certifikát poistenia úveru',
+    'header_policy_label' => 'Hromadná poistná zmluva',
+    'header_insurer_label' => 'Poisťovateľ / Vystaviteľ',
+    'header_reg_label' => 'Registračný kľúč / Register',
     'header_brand' => ':brand Finančné služby',
     'header_dept' => 'Oddelenie poistenia a riadenia rizík',
-    'header_sub_dept' => 'Riaditeľstvo pre informácie a upisovanie',
+    'header_sub_dept' => 'Riaditeľstvo poistenia a upisovania',
     'header_director' => 'Riaditeľstvo poistenia',
     'city_prefix' => ':city, dňa',
-    'lead_communique' => 'Riaditeľstvo poistenia a ochrany dlžníkov oznamuje.',
-    'body_p1' => 'Tento predzmluvný informačný list sa vydáva pre p./p. :name, držiteľa dokladu totožnosti č. :id_number:birth, bytom :country:address, telefón :phone:email, k podmienkam poistného krytia k úveru od :lender.',
+    'lead_communique' => 'Riaditeľstvo poistenia a ochrany dlžníkov osvedčuje.',
+    'body_p1' => 'Tento poistný certifikát sa vydáva pre p./p. :name, držiteľa dokladu totožnosti č. :id_number:birth, bytom :country:address, telefón :phone:email, k podmienkam poistného krytia k úveru od :lender.',
     'body_p2' => 'Krytý úver predstavuje sumu :amount so splatnosťou :term, s nadobudnutím účinnosti :effective_date:expiry_date.',
     'body_p3' => 'Poistenie schopnosti splácať kryje splátky alebo zostatok úveru pri poistnej udalosti. Rozsah krytia je :quota % a zahŕňa: :guarantees. Poistné plnenie sa vypláca priamo veriteľovi.',
-    'body_p4' => 'Tento dokument sa odovzdáva dlžníkovi ako oficiálna predzmluvná informácia.',
+    'body_p4' => 'Tento certifikát sa odovzdáva dlžníkovi ako oficiálne potvrdenie o poistnom krytí.',
     'sig_left_role' => 'Za Riaditeľstvo poistenia a P.O.',
     'sig_left_title' => 'Riaditeľ poistenia,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'Na vedomie a prevzatie',
     'sig_right_title' => 'Dlžník / Poistený',
-    'fee_notice' => 'Poplatok za vystavenie : Vystavenie tohto dokumentu stojí : :amount',
-    'page2_subtitle' => 'Úradný predzmluvný dokument (Strana 2 / 2)',
+    'fee_notice' => 'Poplatok za vystavenie : Vystavenie tohto certifikátu stojí : :amount',
+    'page2_subtitle' => 'Úradný poistný certifikát (Strana 2 / 2)',
     'legal_notice_label' => 'Právne upozornenie :',
     'register_note' => 'Zapísané v úradnom registri poistenia :brand.',
   ),

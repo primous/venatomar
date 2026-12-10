@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Restschuldversicherung',
-  'subtitle' => 'Persönliches Informationsblatt',
+  'subtitle' => 'Persönliches Kreditversicherungszertifikat',
   'reference' => 'Referenz',
   'date' => 'Datum',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Risikosportarten oder gefährliche Tätigkeiten',
     2 => 'Eigenkündigung (nicht durch die Arbeitslosigkeitsleistung gedeckt)',
   ),
-  'notice' => 'Informationsdokument von :brand, einem direkten Anbieter von Privatkrediten. Dieses Dokument bescheinigt die mit Ihrem Finanzierungsantrag verbundenen Garantien.',
+  'notice' => 'Versicherungszertifikat von :brand, einem direkten Anbieter von Privatkrediten. Dieses Dokument bescheinigt die mit Ihrem Finanzierungsantrag verbundenen Garantien.',
   'contact' => 'Kontakt',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'INFORMATIONSBLATT ZUR RESTKREDITVERSICHERUNG',
+    'title' => 'VERSICHERUNGSZERTIFIKAT',
+    'header_doc_label' => 'Kreditversicherungszertifikat',
+    'header_policy_label' => 'Gruppenpolice',
+    'header_insurer_label' => 'Versicherer / Aussteller',
+    'header_reg_label' => 'Registrierungsschlüssel / Register',
     'header_brand' => ':brand Finanzdienstleistungen',
     'header_dept' => 'Abteilung für Versicherungen und Risikoabsicherung',
-    'header_sub_dept' => 'Direktion für Information und Zeichnung',
+    'header_sub_dept' => 'Direktion für Versicherungen und Zeichnung',
     'header_director' => 'Die Versicherungsdirektion',
     'city_prefix' => ':city, den',
-    'lead_communique' => 'Die Direktion für Versicherungen und Kreditnehmerschutz gibt bekannt.',
-    'body_p1' => 'Dieses vorvertragliche Informationsblatt wird für Herrn/Frau :name, Inhaber des Ausweises Nr. :id_number:birth, wohnhaft in :country:address, Telefon :phone:email, ausgestellt bezüglich der Versicherungsbedingungen für das Darlehen von :lender.',
+    'lead_communique' => 'Die Direktion für Versicherungen und Kreditnehmerschutz bestätigt.',
+    'body_p1' => 'Dieses Versicherungszertifikat wird für Herrn/Frau :name, Inhaber des Ausweises Nr. :id_number:birth, wohnhaft in :country:address, Telefon :phone:email, ausgestellt bezüglich der Versicherungsbedingungen für das Darlehen von :lender.',
     'body_p2' => 'Das versicherte Darlehen beläuft sich auf einen Betrag von :amount mit einer Laufzeit von :term, beginnend am :effective_date:expiry_date.',
     'body_p3' => 'Die Restkreditversicherung übernimmt im Versicherungsfall die Raten oder die Restschuld. Die vereinbarte Deckungsquote beträgt :quota % mit folgenden Garantien: :guarantees. Versicherungsleistungen werden direkt an das kreditgebende Institut ausgezahlt.',
-    'body_p4' => 'Dieses Dokument wird dem Kreditnehmer als amtliche vorvertragliche Erläuterung ausgehändigt.',
+    'body_p4' => 'Dieses Zertifikat wird dem Kreditnehmer als amtlicher Versicherungsnachweis ausgehändigt.',
     'sig_left_role' => 'Für die Versicherungsdirektion und P.O.',
     'sig_left_title' => 'Der Versicherungsdirektor,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'Zur Kenntnis genommen',
     'sig_right_title' => 'Der Kreditnehmer / Versicherte',
-    'fee_notice' => 'Ausstellungsgebühr : Die Erstellung dieses Dokuments kostet : :amount',
-    'page2_subtitle' => 'Amtliches vorvertragliches Dokument (Seite 2 / 2)',
+    'fee_notice' => 'Ausstellungsgebühr : Die Erstellung dieses Zertifikats kostet : :amount',
+    'page2_subtitle' => 'Amtliches Versicherungszertifikat (Seite 2 / 2)',
     'legal_notice_label' => 'Rechtlicher Hinweis :',
     'register_note' => 'Eingetragen im amtlichen Versicherungsregister :brand.',
   ),

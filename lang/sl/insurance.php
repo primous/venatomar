@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Zavarovanje kredita',
-  'subtitle' => 'Prilagojen informativni list',
+  'subtitle' => 'Prilagojen certifikat zavarovanja kredita',
   'reference' => 'Sklic',
   'date' => 'Datum',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Nevarni športi ali dejavnosti',
     2 => 'Prostovoljna odpoved (ni krita z zavarovanjem za izgubo zaposlitve)',
   ),
-  'notice' => 'Informativni dokument, ki ga je pripravil :brand, neposredni ponudnik osebnih posojil. Ta dokument potrjuje jamstva, povezana z vašo vlogo za neposredno financiranje.',
+  'notice' => 'Zavarovalni certifikat, ki ga je izdal :brand, neposredni ponudnik osebnih posojil. Ta dokument potrjuje jamstva, povezana z vašo vlogo za neposredno financiranje.',
   'contact' => 'Kontakt',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'INFORMATIVNI LIST ZAVAROVANJA KREDITA',
+    'title' => 'ZAVAROVALNI CERTIFIKAT',
+    'header_doc_label' => 'Certifikat zavarovanja kredita',
+    'header_policy_label' => 'Skupinska polica',
+    'header_insurer_label' => 'Zavarovalnica / Izdajatelj',
+    'header_reg_label' => 'Registracijski ključ / Register',
     'header_brand' => ':brand Finančne storitve',
     'header_dept' => 'Oddelek za zavarovanja in obvladovanje tveganj',
-    'header_sub_dept' => 'Direkcija za informacije in sprejem tveganj',
+    'header_sub_dept' => 'Direkcija za zavarovanja in sprejem tveganj',
     'header_director' => 'Zavarovalna direkcija',
     'city_prefix' => ':city, dne',
-    'lead_communique' => 'Direkcija za zavarovanja in varstvo posojilojemalcev sporoča.',
-    'body_p1' => 'Ta predpogodbeni informativni list se izdaja za g./ga. :name, imetnika osebnega dokumenta št. :id_number:birth, s prebivališčem v :country:address, telefon :phone:email, glede pogojev zavarovanja za posojilo pri :lender.',
+    'lead_communique' => 'Direkcija za zavarovanja in varstvo posojilojemalcev potrjuje.',
+    'body_p1' => 'Ta zavarovalni certifikat se izdaja za g./ga. :name, imetnika osebnega dokumenta št. :id_number:birth, s prebivališčem v :country:address, telefon :phone:email, glede pogojev zavarovanja za posojilo pri :lender.',
     'body_p2' => 'Zavarovano posojilo znaša :amount z dobo odplačevanja :term in začetkom veljavnosti :effective_date:expiry_date.',
     'body_p3' => 'Zavarovanje kredita krije obroke ali neodplačani znesek v primeru zavarovalnega dogodka. Obseg kritja je :quota % z jamstvi: :guarantees. Izplačila se nakažejo neposredno posojilodajalcu.',
-    'body_p4' => 'Ta dokument se izroči posojilojemalcu kot uradno predpogodbeno pojasnilo.',
+    'body_p4' => 'Ta certifikat se izroči posojilojemalcu kot uradno potrdilo o zavarovalnem kritju.',
     'sig_left_role' => 'Za Zavarovalno direkcijo in P.O.',
     'sig_left_title' => 'Direktor zavarovalništva,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'V vednost in prevzem',
     'sig_right_title' => 'Posojilojemalec / Zavarovanec',
-    'fee_notice' => 'Stroški izdaje : Izdelava tega dokumenta stane : :amount',
-    'page2_subtitle' => 'Uradni predpogodbeni dokument (Stran 2 / 2)',
+    'fee_notice' => 'Stroški izdaje : Izdelava tega certifikata stane : :amount',
+    'page2_subtitle' => 'Uradni zavarovalni certifikat (Stran 2 / 2)',
     'legal_notice_label' => 'Pravno obvestilo :',
     'register_note' => 'Vpisano v uradni register zavarovanj :brand.',
   ),

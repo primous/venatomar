@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Assicurazione sul prestito',
-  'subtitle' => 'Scheda informativa personalizzata',
+  'subtitle' => 'Certificato personalizzato di assicurazione sul prestito',
   'reference' => 'Riferimento',
   'date' => 'Data',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Sport o attività a rischio',
     2 => 'Dimissioni volontarie (non coperte dalla garanzia perdita dell’impiego)',
   ),
-  'notice' => 'Documento informativo redatto da :brand, istituto di credito e prestiti personali. Questo documento certifica le garanzie associate alla tua richiesta di finanziamento diretto.',
+  'notice' => 'Certificato di assicurazione redatto da :brand, istituto di credito e prestiti personali. Questo documento certifica le garanzie associate alla tua richiesta di finanziamento diretto.',
   'contact' => 'Contatti',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'FOGLIO INFORMATIVO ASSICURAZIONE CREDITO',
+    'title' => 'CERTIFICATO DI ASSICURAZIONE',
+    'header_doc_label' => 'Certificato di Assicurazione sul Credito',
+    'header_policy_label' => 'Polizza Collettiva',
+    'header_insurer_label' => 'Assicuratore / Emittente',
+    'header_reg_label' => 'Chiave di iscrizione / Registro',
     'header_brand' => ':brand Servizi Finanziari',
     'header_dept' => 'Dipartimento Assicurazioni e Gestione Rischi',
-    'header_sub_dept' => 'Direzione Informazioni e Sottoscrizioni',
+    'header_sub_dept' => 'Direzione Assicurazioni e Sottoscrizioni',
     'header_director' => 'La Direzione Assicurativa',
     'city_prefix' => ':city, il',
-    'lead_communique' => 'La Direzione Assicurazioni e Tutela dei Mutuatari comunica.',
-    'body_p1' => 'Il presente foglio informativo precontrattuale è redatto a favore del/della Sig./Sig.ra :name, titolare del documento d’identità N. :id_number:birth, residente in :country:address, telefono :phone:email, relativo alle condizioni della polizza per il finanziamento di :lender.',
+    'lead_communique' => 'La Direzione Assicurazioni e Tutela dei Mutuatari certifica.',
+    'body_p1' => 'Il presente certificato di assicurazione è redatto a favore del/della Sig./Sig.ra :name, titolare del documento d’identità N. :id_number:birth, residente in :country:address, telefono :phone:email, relativo alle condizioni della polizza per il finanziamento di :lender.',
     'body_p2' => 'Il finanziamento assicurato corrisponde a un capitale di :amount, rimborsabile in :term, con decorrenza al :effective_date:expiry_date.',
     'body_p3' => 'L’assicurazione tutela il rimborso del debito in caso di evento garantito. La quota di copertura è del :quota % e include le garanzie: :guarantees. Gli indennizzi saranno liquidati direttamente all’ente erogatore.',
-    'body_p4' => 'Il presente documento è rilasciato al mutuatario quale informativa ufficiale precontrattuale.',
+    'body_p4' => 'Il presente certificato è rilasciato al mutuatario quale attestazione ufficiale di copertura assicurativa.',
     'sig_left_role' => 'Per la Direzione Assicurativa e P.O.',
     'sig_left_title' => 'Il Direttore Assicurativo,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'Per ricevuta e presa visione',
     'sig_right_title' => 'Il Mutuatario / Assicurato',
-    'fee_notice' => 'Spese di emissione : La redazione di questo documento costa : :amount',
-    'page2_subtitle' => 'Documento ufficiale precontrattuale (Pagina 2 / 2)',
+    'fee_notice' => 'Spese di emissione : La redazione di questo certificato costa : :amount',
+    'page2_subtitle' => 'Certificato di assicurazione ufficiale (Pagina 2 / 2)',
     'legal_notice_label' => 'Nota legale :',
     'register_note' => 'Iscritto al registro ufficiale delle assicurazioni :brand.',
   ),

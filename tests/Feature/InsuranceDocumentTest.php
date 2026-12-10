@@ -188,12 +188,13 @@ class InsuranceDocumentTest extends TestCase
             $this->assertStringNotContainsString('CLIENT_SIG_FORBIDDEN', $htmlInfo);
         }
 
-        // Test rendering information sheet PDF on 2 pages
+        // Test rendering insurance certificate (2-page format) on 2 pages even with document fee
         $docInfo = clone $docEs;
         $docInfo->document_type = 'information';
+        $docInfo->document_fee = 150;
         $pdfInfo = InsurancePdf::render($docInfo, 'information');
         $this->assertStringStartsWith('%PDF', $pdfInfo);
-        $this->assertSame(2, preg_match_all('/\/Type\s*\/Page\b/', $pdfInfo), 'Info sheet should fit on exactly 2 pages');
+        $this->assertSame(2, preg_match_all('/\/Type\s*\/Page\b/', $pdfInfo), 'Insurance certificate (2-page) should fit on exactly 2 pages');
     }
 
     public function test_prefilling_from_lead_populates_client_and_loan_data(): void

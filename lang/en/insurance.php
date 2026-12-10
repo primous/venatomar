@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Payment protection insurance',
-  'subtitle' => 'Personalised information sheet',
+  'subtitle' => 'Personalised credit insurance certificate',
   'reference' => 'Reference',
   'date' => 'Date',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Dangerous sports or activities',
     2 => 'Resignation or voluntary end of employment (not covered by job-loss cover)',
   ),
-  'notice' => 'Information document prepared by :brand, direct credit and personal loan provider. This document certifies the guarantees associated with your direct financing application.',
+  'notice' => 'Insurance certificate issued by :brand, direct credit and personal loan provider. This document certifies the guarantees associated with your direct financing application.',
   'contact' => 'Contact',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'CREDIT INSURANCE INFORMATION NOTICE',
+    'title' => 'INSURANCE CERTIFICATE',
+    'header_doc_label' => 'Credit Insurance Certificate',
+    'header_policy_label' => 'Collective Policy',
+    'header_insurer_label' => 'Insurer / Issuer',
+    'header_reg_label' => 'Registration / Licence Key',
     'header_brand' => ':brand Financial Services',
     'header_dept' => 'Department of Insurance & Risk Coverage',
-    'header_sub_dept' => 'Information & Underwriting Directorate',
+    'header_sub_dept' => 'Insurance & Underwriting Directorate',
     'header_director' => 'The Insurance Directorate',
     'city_prefix' => ':city, on',
-    'lead_communique' => 'The Directorate of Insurance & Borrower Protection hereby announces.',
-    'body_p1' => 'This pre-contractual information notice is issued to Mr./Ms. :name, holder of identity document No. :id_number:birth, residing in :country:address, telephone :phone:email, detailing the statutory insurance coverage terms for the loan granted by :lender.',
+    'lead_communique' => 'The Directorate of Insurance & Borrower Protection hereby certifies.',
+    'body_p1' => 'This insurance certificate is issued to Mr./Ms. :name, holder of identity document No. :id_number:birth, residing in :country:address, telephone :phone:email, detailing the statutory insurance coverage terms for the loan granted by :lender.',
     'body_p2' => 'The loan covered by the policy amounts to an insured principal sum of :amount, repayable over a term of :term, with effective cover starting on :effective_date:expiry_date.',
     'body_p3' => 'Credit protection insurance covers all or part of the loan repayments or outstanding principal upon occurrence of a covered event. The selected cover is set at :quota % and includes the following guarantees: :guarantees. In the event of a covered claim, indemnities are paid directly to the lender.',
-    'body_p4' => 'This document is delivered to the borrower as official explanatory pre-contractual information in compliance with statutory requirements.',
+    'body_p4' => 'This certificate is delivered to the borrower as official confirmation of insurance coverage in compliance with statutory requirements.',
     'sig_left_role' => 'For the Insurance Directorate and P.O.',
     'sig_left_title' => 'The Insurance Director,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'Acknowledged and Received',
     'sig_right_title' => 'The Borrower / Insured',
-    'fee_notice' => 'Issuance fee : The issuance of this sheet costs : :amount',
-    'page2_subtitle' => 'Official pre-contractual document (Page 2 / 2)',
+    'fee_notice' => 'Issuance fee : The issuance of this certificate costs : :amount',
+    'page2_subtitle' => 'Official insurance certificate (Page 2 / 2)',
     'legal_notice_label' => 'Legal notice :',
     'register_note' => 'Registered in the official insurance register :brand.',
   ),

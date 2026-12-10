@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Assurance de prêt',
-  'subtitle' => 'Fiche d’information personnalisée',
+  'subtitle' => 'Certificat d’assurance crédit personnalisé',
   'reference' => 'Référence',
   'date' => 'Date',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Sports ou activités à risque',
     2 => 'Démission ou rupture volontaire du contrat de travail (non couverte par la garantie perte d’emploi)',
   ),
-  'notice' => 'Document d’information établi par :brand, organisme de crédit et de prêts personnels. Ce document certifie les garanties associées à votre demande de financement direct.',
+  'notice' => 'Certificat d’assurance établi par :brand, organisme de crédit et de prêts personnels. Ce document certifie les garanties associées à votre demande de financement direct.',
   'contact' => 'Contact',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'FICHE D’INFORMATION D’ASSURANCE PRÊT',
+    'title' => 'CERTIFICAT D’ASSURANCE',
+    'header_doc_label' => 'Certificat d’Assurance de Crédit',
+    'header_policy_label' => 'Police Collective',
+    'header_insurer_label' => 'Assureur / Émetteur',
+    'header_reg_label' => 'Clé d’inscription / Enregistrement',
     'header_brand' => ':brand Services Financiers',
     'header_dept' => 'Département des Assurances & des Risques',
-    'header_sub_dept' => 'Direction de l’Information & des Souscriptions',
+    'header_sub_dept' => 'Direction des Assurances & des Souscriptions',
     'header_director' => 'La Direction des Assurances',
     'city_prefix' => ':city, le',
-    'lead_communique' => 'La Direction des Assurances et de la Protection des Emprunteurs communique.',
-    'body_p1' => 'La présente fiche d’information précontractuelle est établie à l’attention de M./Mme :name, titulaire de la pièce d’identité N° :id_number:birth, résidant en :country:address, téléphone :phone:email, relative aux conditions statutaires de couverture du prêt consenti par :lender.',
+    'lead_communique' => 'La Direction des Assurances et de la Protection des Emprunteurs certifie.',
+    'body_p1' => 'Le présent certificat d’assurance est établi à l’attention de M./Mme :name, titulaire de la pièce d’identité N° :id_number:birth, résidant en :country:address, téléphone :phone:email, relatif aux conditions statutaires de couverture du prêt consenti par :lender.',
     'body_p2' => 'Le prêt objet de l’assurance s’élève à un montant en principal de :amount, remboursable sur une durée de :term, avec une date de prise d’effet fixée au :effective_date:expiry_date.',
     'body_p3' => 'L’assurance emprunteur garantit la prise en charge des échéances ou du capital restant dû en cas de survenance d’un sinistre couvert. La couverture retenue est fixée à une quotité de :quota % et comprend les garanties suivantes : :guarantees. En cas de sinistre garanti, les indemnités sont versées directement à l’établissement prêteur à due concurrence des sommes exigibles.',
-    'body_p4' => 'Le présent document est remis à l’emprunteur pour valoir notice explicative et information précontractuelle certifiée, conformément aux réglementations applicables.',
+    'body_p4' => 'Le présent certificat est remis à l’emprunteur pour attester officiellement de sa couverture d’assurance, conformément aux réglementations applicables.',
     'sig_left_role' => 'Pour la Direction des Assurances et P.O.',
     'sig_left_title' => 'Le Directeur des Assurances,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'Pour information et réception',
     'sig_right_title' => 'L’Emprunteur / L’Assuré(e)',
-    'fee_notice' => 'Frais d’émission : La réalisation de cette fiche s’élève à : :amount',
-    'page2_subtitle' => 'Document officiel précontractuel (Page 2 / 2)',
+    'fee_notice' => 'Frais d’émission : La réalisation de ce certificat s’élève à : :amount',
+    'page2_subtitle' => 'Certificat d’assurance officiel (Page 2 / 2)',
     'legal_notice_label' => 'Notice légale :',
     'register_note' => 'Inscrit au registre officiel des assurances :brand.',
   ),

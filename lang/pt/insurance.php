@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Seguro de crédito pessoal',
-  'subtitle' => 'Ficha informativa personalizada',
+  'subtitle' => 'Certificado personalizado de seguro de crédito',
   'reference' => 'Referência',
   'date' => 'Data',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Desportos ou atividades de risco',
     2 => 'Demissão voluntária (não coberta pela garantia de desemprego)',
   ),
-  'notice' => 'Documento informativo elaborado pela :brand, entidade de crédito e empréstimos pessoais. Este documento certifica as garantias associadas ao seu pedido de financiamento direto.',
+  'notice' => 'Certificado de seguro emitido pela :brand, entidade de crédito e empréstimos pessoais. Este documento certifica as garantias associadas ao seu pedido de financiamento direto.',
   'contact' => 'Contacto',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'FICHA INFORMATIVA DE SEGURO DE CRÉDITO',
+    'title' => 'CERTIFICADO DE SEGURO',
+    'header_doc_label' => 'Certificado de Seguro de Crédito',
+    'header_policy_label' => 'Apólice Coletiva',
+    'header_insurer_label' => 'Seguradora / Emissor',
+    'header_reg_label' => 'Chave de inscrição / Registo',
     'header_brand' => ':brand Serviços Financeiros',
     'header_dept' => 'Departamento de Seguros e Gestão de Riscos',
-    'header_sub_dept' => 'Direção de Informação e Subscrições',
+    'header_sub_dept' => 'Direção de Seguros e Subscrições',
     'header_director' => 'A Direção de Seguros',
     'city_prefix' => ':city, aos',
-    'lead_communique' => 'A Direção de Seguros e Proteção dos Mutuários comunica.',
-    'body_p1' => 'A presente ficha de informação pré-contratual é emitida a favor do(a) Sr.(a) :name, titular do documento de identificação N.º :id_number:birth, residente em :country:address, telefone :phone:email, referente às condições do seguro para o empréstimo concedido por :lender.',
+    'lead_communique' => 'A Direção de Seguros e Proteção dos Mutuários certifica.',
+    'body_p1' => 'O presente certificado de seguro é emitido a favor do(a) Sr.(a) :name, titular do documento de identificação N.º :id_number:birth, residente em :country:address, telefone :phone:email, referente às condições do seguro para o empréstimo concedido por :lender.',
     'body_p2' => 'O empréstimo objeto do seguro é de :amount, amortizável num prazo de :term, com início de vigência em :effective_date:expiry_date.',
     'body_p3' => 'O seguro de crédito cobre o reembolso das prestações ou do saldo em dívida em caso de sinistro. A cobertura é fixada em :quota % e inclui: :guarantees. As indemnizações são pagas diretamente à instituição mutuante.',
-    'body_p4' => 'O presente documento é entregue ao mutuário para efeitos de informação pré-contratual oficial.',
+    'body_p4' => 'O presente certificado é entregue ao mutuário como comprovação oficial da sua cobertura de seguro.',
     'sig_left_role' => 'Pela Direção de Seguros e P.O.',
     'sig_left_title' => 'O Diretor de Seguros,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'Para conhecimento e receção',
     'sig_right_title' => 'O Mutuário / Segurado',
-    'fee_notice' => 'Custos de emissão : A emissão deste documento tem um custo de : :amount',
-    'page2_subtitle' => 'Documento oficial pré-contratual (Página 2 / 2)',
+    'fee_notice' => 'Custos de emissão : A emissão deste certificado tem um custo de : :amount',
+    'page2_subtitle' => 'Certificado de seguro oficial (Página 2 / 2)',
     'legal_notice_label' => 'Aviso legal :',
     'register_note' => 'Inscrito no registo oficial de seguros :brand.',
   ),

@@ -2,7 +2,7 @@
 
 return array (
   'title' => 'Fiantohana findramam-bola',
-  'subtitle' => 'Taratasy fanazavana manokana',
+  'subtitle' => 'Taratasy fanamarinana fiantohana trosa manokana',
   'reference' => 'Laharana',
   'date' => 'Daty',
   'sections' => 
@@ -89,7 +89,7 @@ return array (
     1 => 'Fanatanjahantena na asa mampidi-doza',
     2 => 'Fialana an-tsitrapo amin’ny asa (tsy voaantoka amin’ny fahaverezan’asa)',
   ),
-  'notice' => 'Taratasy fanazavana nataon’i :brand, mpanome findramam-bola mivantana. Ity taratasy ity dia manamarina ny antoka mifandraika amin’ny fangatahanao famatsiam-bola mivantana.',
+  'notice' => 'Taratasy fanamarinana fiantohana nataon’i :brand, mpanome findramam-bola mivantana. Ity taratasy ity dia manamarina ny antoka mifandraika amin’ny fangatahanao famatsiam-bola mivantana.',
   'contact' => 'Fifandraisana',
   'cert' => 
   array (
@@ -161,24 +161,28 @@ return array (
   ),
   'info' => 
   array (
-    'title' => 'TARATASY FAMPAHAFANTARANA FIANTOHANA TROSA',
+    'title' => 'TARATASY FANAMARINANA FIANTOHANA',
+    'header_doc_label' => 'Taratasy Fanamarinana Fiantohana Trosa',
+    'header_policy_label' => 'Polisy Iombonana',
+    'header_insurer_label' => 'Mpiantoka / Mpanome',
+    'header_reg_label' => 'Laharan’ny fisoratana anarana',
     'header_brand' => ':brand Raharaha Ara-bola',
     'header_dept' => 'Sampana Fiantohana sy Fitantanana Loza',
-    'header_sub_dept' => 'Tale Mpanome Vaovao sy Fandraisana andraikitra',
+    'header_sub_dept' => 'Tale Mpitantana Fiantohana sy Fandraisana andraikitra',
     'header_director' => 'Ny Tale Fiantohana',
     'city_prefix' => ':city, tamin\'ny',
-    'lead_communique' => 'Mampahafantatra ny Tale Fiantohana sy Fiarovana ny Mpindram-bola.',
-    'body_p1' => 'Ity taratasy fampahafantarana mialoha ity dia omena an\'i Atoa/Rtoa :name, karapanondro Lah. :id_number:birth, monina ao :country:address, finday :phone:email, momba ny fepetra fiantohana ny trosa avy amin\'ny :lender.',
+    'lead_communique' => 'Manamarina ny Tale Fiantohana sy Fiarovana ny Mpindram-bola.',
+    'body_p1' => 'Ity taratasy fanamarinana fiantohana ity dia omena an\'i Atoa/Rtoa :name, karapanondro Lah. :id_number:birth, monina ao :country:address, finday :phone:email, momba ny fepetra fiantohana ny trosa avy amin\'ny :lender.',
     'body_p2' => 'Ny trosa voantoka dia mitentina :amount, haloana mandritra ny :term, manomboka ny :effective_date:expiry_date.',
     'body_p3' => 'Ny fiantohana dia mandray an-tanana ny fandoavana ny trosa raha misy loza voarakitra. Ny tahan\'ny fiantohana dia :quota % miaraka amin\'ny fiantohana: :guarantees. Ny onitra dia aloa mivantana amin\'ny mpampindram-bola.',
-    'body_p4' => 'Ity tahirin-kevitra ity dia atolotra ny mpindram-bola ho fanazavana ofisialy mialoha ny fifanarahana.',
+    'body_p4' => 'Ity taratasy fanamarinana ity dia atolotra ny mpindram-bola ho porofo ofisialin\'ny fiantohana.',
     'sig_left_role' => 'Ho an\'ny Tale Fiantohana sy P.O.',
     'sig_left_title' => 'Tale Mpitantana Fiantohana,',
     'sig_left_name' => 'Alberto R. SANTOS',
     'sig_right_role' => 'Hita sy noraisina',
     'sig_right_title' => 'Ny Mpindram-bola / Ny Voantoka',
-    'fee_notice' => 'Saram-pamokarana : Ny fanaovana ity taratasy ity dia mitentina : :amount',
-    'page2_subtitle' => 'Taratasy ofisialy mialoha ny fifanarahana (Pejy 2 / 2)',
+    'fee_notice' => 'Saram-pamokarana : Ny fanaovana ity taratasy fanamarinana ity dia mitentina : :amount',
+    'page2_subtitle' => 'Taratasy fanamarinana fiantohana ofisialy (Pejy 2 / 2)',
     'legal_notice_label' => 'Fanamarihana ara-dalàna :',
     'register_note' => 'Voasoratra ao amin\'ny rejisitra ofisialin\'ny fiantohana :brand.',
   ),
